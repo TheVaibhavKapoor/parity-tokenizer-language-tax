@@ -1,0 +1,6 @@
+numpy>=2.0
+tiktoken>=0.7
+regex
+tokenizers>=0.19
+matplotlib>=3.8
+pytest>=8
