@@ -1,0 +1,534 @@
+{
+ "udhr_commit": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+ "k": 1000,
+ "n_matched": 58,
+ "n_high_tax": 10,
+ "median_reduction_high_udhr": 0.30697845041736777,
+ "median_reduction_high_bible": 0.4095767141856472,
+ "english_reduction_udhr": 0.0,
+ "premium_corr_spearman": 0.8005475406810423,
+ "languages": {
+  "Afrikaans": {
+   "iso": "afr",
+   "udhr_tokens": 2700,
+   "udhr_tokens_ext": 2567,
+   "premium_udhr": 1.3657056145675266,
+   "reduction_udhr": 0.049259259259259225,
+   "premium_bible": 1.197924823805795,
+   "reduction_bible": 0.09968949174701747
+  },
+  "Amharic": {
+   "iso": "amh",
+   "udhr_tokens": 10910,
+   "udhr_tokens_ext": 5582,
+   "premium_udhr": 5.518462316641376,
+   "reduction_udhr": 0.488359303391384,
+   "premium_bible": 4.10624831672502,
+   "reduction_bible": 0.7119666808775784
+  },
+  "Bulgarian": {
+   "iso": "bul",
+   "udhr_tokens": 3417,
+   "udhr_tokens_ext": 3256,
+   "premium_udhr": 1.7283763277693476,
+   "reduction_udhr": 0.04711735440444831,
+   "premium_bible": 1.3596645784390498,
+   "reduction_bible": 0.17882940174221884
+  },
+  "Burmese": {
+   "iso": "mya",
+   "udhr_tokens": 8492,
+   "udhr_tokens_ext": 5538,
+   "premium_udhr": 4.295397066262013,
+   "reduction_udhr": 0.34785680640602923,
+   "premium_bible": 2.6233516124820473,
+   "reduction_bible": 0.504249150791972
+  },
+  "Cebuano": {
+   "iso": "ceb",
+   "udhr_tokens": 3559,
+   "udhr_tokens_ext": 3122,
+   "premium_udhr": 1.8002023267577136,
+   "reduction_udhr": 0.12278729980331549,
+   "premium_bible": 1.5829848405645583,
+   "reduction_bible": 0.18911500041277962
+  },
+  "Croatian": {
+   "iso": "hrv",
+   "udhr_tokens": 3119,
+   "udhr_tokens_ext": 3013,
+   "premium_udhr": 1.5776428932726354,
+   "reduction_udhr": 0.033985251683231854,
+   "premium_bible": 1.1189310884886452,
+   "reduction_bible": 0.1271688099612166
+  },
+  "Danish": {
+   "iso": "dan",
+   "udhr_tokens": 3206,
+   "udhr_tokens_ext": 3147,
+   "premium_udhr": 1.6216489630753668,
+   "reduction_udhr": 0.01840299438552717,
+   "premium_bible": 1.195706081962934,
+   "reduction_bible": 0.11957648856628278
+  },
+  "Dutch": {
+   "iso": "nld",
+   "udhr_tokens": 2744,
+   "udhr_tokens_ext": 2698,
+   "premium_udhr": 1.3879615579160345,
+   "reduction_udhr": 0.01676384839650147,
+   "premium_bible": 1.211021550706553,
+   "reduction_bible": 0.07176673721733318
+  },
+  "English": {
+   "iso": "eng",
+   "udhr_tokens": 1977,
+   "udhr_tokens_ext": 1977,
+   "premium_udhr": 1.0,
+   "reduction_udhr": 0.0,
+   "premium_bible": 1.0,
+   "reduction_bible": 0.03540198381623594
+  },
+  "Esperanto": {
+   "iso": "epo",
+   "udhr_tokens": 3100,
+   "udhr_tokens_ext": 2956,
+   "premium_udhr": 1.5680323722812342,
+   "reduction_udhr": 0.04645161290322586,
+   "premium_bible": 1.2462803445575568,
+   "reduction_bible": 0.17546339930882815
+  },
+  "Finnish": {
+   "iso": "fin",
+   "udhr_tokens": 3619,
+   "udhr_tokens_ext": 3443,
+   "premium_udhr": 1.8305513404147697,
+   "reduction_udhr": 0.04863221884498481,
+   "premium_bible": 1.322016696677034,
+   "reduction_bible": 0.17060003466977047
+  },
+  "French": {
+   "iso": "fra",
+   "udhr_tokens": 2602,
+   "udhr_tokens_ext": 2591,
+   "premium_udhr": 1.3161355589276682,
+   "reduction_udhr": 0.004227517294388972,
+   "premium_bible": 1.1798486034977813,
+   "reduction_bible": 0.08556415929203542
+  },
+  "German": {
+   "iso": "deu",
+   "udhr_tokens": 2479,
+   "udhr_tokens_ext": 2447,
+   "premium_udhr": 1.2539200809307032,
+   "reduction_udhr": 0.012908430818878602,
+   "premium_bible": 1.1203667449752024,
+   "reduction_bible": 0.08425313801438683
+  },
+  "Hebrew": {
+   "iso": "heb",
+   "udhr_tokens": 2807,
+   "udhr_tokens_ext": 2709,
+   "premium_udhr": 1.4198280222559434,
+   "reduction_udhr": 0.034912718204488824,
+   "premium_bible": 0.9836857217436701,
+   "reduction_bible": 0.20989783733581002
+  },
+  "Hindi": {
+   "iso": "hin",
+   "udhr_tokens": 3255,
+   "udhr_tokens_ext": 3198,
+   "premium_udhr": 1.6464339908952959,
+   "reduction_udhr": 0.017511520737327202,
+   "premium_bible": 1.308916260986049,
+   "reduction_bible": 0.1674404672757226
+  },
+  "Hungarian": {
+   "iso": "hun",
+   "udhr_tokens": 4018,
+   "udhr_tokens_ext": 3817,
+   "premium_udhr": 2.0323722812341933,
+   "reduction_udhr": 0.05002488800398208,
+   "premium_bible": 1.4737340120073088,
+   "reduction_bible": 0.18847831381318214
+  },
+  "Icelandic": {
+   "iso": "isl",
+   "udhr_tokens": 3326,
+   "udhr_tokens_ext": 3163,
+   "premium_udhr": 1.682346990389479,
+   "reduction_udhr": 0.0490078171978352,
+   "premium_bible": 1.2778647872618116,
+   "reduction_bible": 0.14766111735267085
+  },
+  "Indonesian": {
+   "iso": "ind",
+   "udhr_tokens": 2908,
+   "udhr_tokens_ext": 2729,
+   "premium_udhr": 1.4709155285786546,
+   "reduction_udhr": 0.06155433287482803,
+   "premium_bible": 1.3392909848161874,
+   "reduction_bible": 0.16415681089154976
+  },
+  "Italian": {
+   "iso": "ita",
+   "udhr_tokens": 2992,
+   "udhr_tokens_ext": 2915,
+   "premium_udhr": 1.5134041476985332,
+   "reduction_udhr": 0.02573529411764708,
+   "premium_bible": 1.0922069417157825,
+   "reduction_bible": 0.10945557021225572
+  },
+  "Kannada": {
+   "iso": "kan",
+   "udhr_tokens": 4306,
+   "udhr_tokens_ext": 3782,
+   "premium_udhr": 2.1780475467880627,
+   "reduction_udhr": 0.12169066418950303,
+   "premium_bible": 1.718252414513182,
+   "reduction_bible": 0.29220865536165286
+  },
+  "Korean": {
+   "iso": "kor",
+   "udhr_tokens": 2661,
+   "udhr_tokens_ext": 2552,
+   "premium_udhr": 1.3459787556904401,
+   "reduction_udhr": 0.04096204434423145,
+   "premium_bible": 1.2331310362829548,
+   "reduction_bible": 0.2798137221178525
+  },
+  "Latin": {
+   "iso": "lat",
+   "udhr_tokens": 2651,
+   "udhr_tokens_ext": 2468,
+   "premium_udhr": 1.3409205867475973,
+   "reduction_udhr": 0.06903055450773288,
+   "premium_bible": 0.9288237603035457,
+   "reduction_bible": 0.1618185659952106
+  },
+  "Lithuanian": {
+   "iso": "lit",
+   "udhr_tokens": 3646,
+   "udhr_tokens_ext": 3269,
+   "premium_udhr": 1.8442083965604452,
+   "reduction_udhr": 0.10340098738343395,
+   "premium_bible": 1.3252740798747062,
+   "reduction_bible": 0.19272718319915305
+  },
+  "Malagasy": {
+   "iso": "plt",
+   "udhr_tokens": 3844,
+   "udhr_tokens_ext": 3497,
+   "premium_udhr": 1.9443601416287304,
+   "reduction_udhr": 0.090270551508845,
+   "premium_bible": 1.5271795875750456,
+   "reduction_bible": 0.20373891678239509
+  },
+  "Malayalam": {
+   "iso": "mal",
+   "udhr_tokens": 3554,
+   "udhr_tokens_ext": 3186,
+   "premium_udhr": 1.7976732422862924,
+   "reduction_udhr": 0.10354530106921778,
+   "premium_bible": 1.6800871229621808,
+   "reduction_bible": 0.2997250049106266
+  },
+  "Marathi": {
+   "iso": "mar",
+   "udhr_tokens": 3756,
+   "udhr_tokens_ext": 3315,
+   "premium_udhr": 1.8998482549317146,
+   "reduction_udhr": 0.11741214057507987,
+   "premium_bible": 1.6079173385106453,
+   "reduction_bible": 0.2578024271944007
+  },
+  "Nepali": {
+   "iso": "nep",
+   "udhr_tokens": 2634,
+   "udhr_tokens_ext": 2489,
+   "premium_udhr": 1.3323216995447649,
+   "reduction_udhr": 0.05504935459377369,
+   "premium_bible": 1.8819425989901675,
+   "reduction_bible": 0.2735905673032796
+  },
+  "Polish": {
+   "iso": "pol",
+   "udhr_tokens": 3625,
+   "udhr_tokens_ext": 3412,
+   "premium_udhr": 1.8335862417804756,
+   "reduction_udhr": 0.058758620689655205,
+   "premium_bible": 1.345242756460454,
+   "reduction_bible": 0.17538625724611312
+  },
+  "Q'eqchi'": {
+   "iso": "kek",
+   "udhr_tokens": 4204,
+   "udhr_tokens_ext": 3825,
+   "premium_udhr": 2.1264542235710673,
+   "reduction_udhr": 0.09015223596574695,
+   "premium_bible": 2.484338292873923,
+   "reduction_bible": 0.27005516154452325
+  },
+  "Russian": {
+   "iso": "rus",
+   "udhr_tokens": 2734,
+   "udhr_tokens_ext": 2719,
+   "premium_udhr": 1.3829033889731916,
+   "reduction_udhr": 0.00548646671543529,
+   "premium_bible": 1.088064474027669,
+   "reduction_bible": 0.11044471766575703
+  },
+  "Shona": {
+   "iso": "sna",
+   "udhr_tokens": 4034,
+   "udhr_tokens_ext": 3734,
+   "premium_udhr": 2.0404653515427413,
+   "reduction_udhr": 0.07436787307882997,
+   "premium_bible": 1.322239624119029,
+   "reduction_bible": 0.19770999901293063
+  },
+  "Slovak": {
+   "iso": "slk",
+   "udhr_tokens": 3500,
+   "udhr_tokens_ext": 3319,
+   "premium_udhr": 1.770359129994942,
+   "reduction_udhr": 0.05171428571428571,
+   "premium_bible": 1.3155833985904464,
+   "reduction_bible": 0.1742311507936508
+  },
+  "Slovene": {
+   "iso": "slv",
+   "udhr_tokens": 3166,
+   "udhr_tokens_ext": 3039,
+   "premium_udhr": 1.6014162873039959,
+   "reduction_udhr": 0.04011370814908399,
+   "premium_bible": 1.2144675019577134,
+   "reduction_bible": 0.1366164262110099
+  },
+  "Somali": {
+   "iso": "som",
+   "udhr_tokens": 3507,
+   "udhr_tokens_ext": 3312,
+   "premium_udhr": 1.7738998482549317,
+   "reduction_udhr": 0.055603079555175405,
+   "premium_bible": 1.4442051683633517,
+   "reduction_bible": 0.19481722470742402
+  },
+  "Spanish": {
+   "iso": "spa",
+   "udhr_tokens": 2467,
+   "udhr_tokens_ext": 2461,
+   "premium_udhr": 1.247850278199292,
+   "reduction_udhr": 0.002432103769760885,
+   "premium_bible": 1.008450796136779,
+   "reduction_bible": 0.05759213123240692
+  },
+  "Swedish": {
+   "iso": "swe",
+   "udhr_tokens": 3201,
+   "udhr_tokens_ext": 3099,
+   "premium_udhr": 1.6191198786039454,
+   "reduction_udhr": 0.03186504217432051,
+   "premium_bible": 1.2832484990864004,
+   "reduction_bible": 0.1280480052887183
+  },
+  "Tagalog": {
+   "iso": "tgl",
+   "udhr_tokens": 3686,
+   "udhr_tokens_ext": 3531,
+   "premium_udhr": 1.8644410723318159,
+   "reduction_udhr": 0.042051003798155184,
+   "premium_bible": 1.4560819629339599,
+   "reduction_bible": 0.1696320530632367
+  },
+  "Thai": {
+   "iso": "tha",
+   "udhr_tokens": 3871,
+   "udhr_tokens_ext": 3295,
+   "premium_udhr": 1.9580171977744056,
+   "reduction_udhr": 0.1487987600103332,
+   "premium_bible": 1.8847559383972854,
+   "reduction_bible": 0.32639706391524137
+  },
+  "Turkish": {
+   "iso": "tur",
+   "udhr_tokens": 2934,
+   "udhr_tokens_ext": 2836,
+   "premium_udhr": 1.4840667678300454,
+   "reduction_udhr": 0.03340149965916839,
+   "premium_bible": 1.3048351724858147,
+   "reduction_bible": 0.17025931063920607
+  },
+  "Vietnamese": {
+   "iso": "vie",
+   "udhr_tokens": 6945,
+   "udhr_tokens_ext": 6859,
+   "premium_udhr": 3.5128983308042487,
+   "reduction_udhr": 0.012383009359251296,
+   "premium_bible": 1.37193291568781,
+   "reduction_bible": 0.20895664375579703
+  },
+  "Xhosa": {
+   "iso": "xho",
+   "udhr_tokens": 3419,
+   "udhr_tokens_ext": 3228,
+   "premium_udhr": 1.729387961557916,
+   "reduction_udhr": 0.05586428780345132,
+   "premium_bible": 1.3465152701644478,
+   "reduction_bible": 0.14396142289425218
+  },
+  "Achuar-NT": {
+   "iso": "acu",
+   "udhr_tokens": 4965,
+   "udhr_tokens_ext": 3087,
+   "premium_udhr": 2.511380880121396,
+   "reduction_udhr": 0.37824773413897284,
+   "premium_bible": 2.2814524377770202,
+   "reduction_bible": 0.3830381827691848
+  },
+  "Aguaruna-NT": {
+   "iso": "agr",
+   "udhr_tokens": 5295,
+   "udhr_tokens_ext": 3886,
+   "premium_udhr": 2.6783004552352048,
+   "reduction_udhr": 0.2661000944287063,
+   "premium_bible": 2.090582666884283,
+   "reduction_bible": 0.3532047778905457
+  },
+  "Ashaninka-NT": {
+   "iso": "cni",
+   "udhr_tokens": 5032,
+   "udhr_tokens_ext": 3085,
+   "premium_udhr": 2.545270612038442,
+   "reduction_udhr": 0.3869236883942766,
+   "premium_bible": 2.1556798018011984,
+   "reduction_bible": 0.3906628564328757
+  },
+  "Cakchiquel-NT": {
+   "iso": "cak",
+   "udhr_tokens": 6327,
+   "udhr_tokens_ext": 5909,
+   "premium_udhr": 3.200303490136571,
+   "reduction_udhr": 0.06606606606606602,
+   "premium_bible": 3.4479419703103913,
+   "reduction_bible": 0.46620742291848094
+  },
+  "Chamorro-PART": {
+   "iso": "cha",
+   "udhr_tokens": 3262,
+   "udhr_tokens_ext": 3125,
+   "premium_udhr": 1.6499747091552859,
+   "reduction_udhr": 0.04199877375843042,
+   "premium_bible": 1.4195310842350943,
+   "reduction_bible": 0.2701692761854938
+  },
+  "Estonian-PART": {
+   "iso": "est",
+   "udhr_tokens": 3216,
+   "udhr_tokens_ext": 3104,
+   "premium_udhr": 1.6267071320182094,
+   "reduction_udhr": 0.03482587064676612,
+   "premium_bible": 0.9838821777262949,
+   "reduction_bible": 0.18477529601722287
+  },
+  "Ewe-NT": {
+   "iso": "ewe",
+   "udhr_tokens": 6378,
+   "udhr_tokens_ext": 4135,
+   "premium_udhr": 3.2261001517450683,
+   "reduction_udhr": 0.35167764189401063,
+   "premium_bible": 2.322533281127643,
+   "reduction_bible": 0.40977227069021227
+  },
+  "Gaelic-PART": {
+   "iso": "gla",
+   "udhr_tokens": 3930,
+   "udhr_tokens_ext": 3930,
+   "premium_udhr": 1.9878603945371776,
+   "reduction_udhr": 0.0,
+   "premium_bible": 1.4616362865621026,
+   "reduction_bible": 0.0
+  },
+  "Gujarati-NT": {
+   "iso": "guj",
+   "udhr_tokens": 3386,
+   "udhr_tokens_ext": 3116,
+   "premium_udhr": 1.712696004046535,
+   "reduction_udhr": 0.07974010632014172,
+   "premium_bible": 1.9569737897833646,
+   "reduction_bible": 0.24852657293677505
+  },
+  "K'iche'-NT": {
+   "iso": "quc",
+   "udhr_tokens": 5262,
+   "udhr_tokens_ext": 4488,
+   "premium_udhr": 2.661608497723824,
+   "reduction_udhr": 0.1470923603192702,
+   "premium_bible": 2.2106245701372287,
+   "reduction_bible": 0.4093811576810821
+  },
+  "Latvian-NT": {
+   "iso": "lav",
+   "udhr_tokens": 3667,
+   "udhr_tokens_ext": 3336,
+   "premium_udhr": 1.8548305513404149,
+   "reduction_udhr": 0.0902645214071448,
+   "premium_bible": 1.3859608971424835,
+   "reduction_bible": 0.23969710551768064
+  },
+  "Mam-NT": {
+   "iso": "mam",
+   "udhr_tokens": 4394,
+   "udhr_tokens_ext": 4226,
+   "premium_udhr": 2.2225594334850785,
+   "reduction_udhr": 0.038233955393718655,
+   "premium_bible": 3.098899220566115,
+   "reduction_bible": 0.5384836015841322
+  },
+  "Shuar-NT": {
+   "iso": "jiv",
+   "udhr_tokens": 4804,
+   "udhr_tokens_ext": 3855,
+   "premium_udhr": 2.429944360141629,
+   "reduction_udhr": 0.19754371357202327,
+   "premium_bible": 1.789945427484703,
+   "reduction_bible": 0.36194312533491013
+  },
+  "Swahili-NT": {
+   "iso": "ssw",
+   "udhr_tokens": 5649,
+   "udhr_tokens_ext": 5646,
+   "premium_udhr": 2.8573596358118363,
+   "reduction_udhr": 0.0005310674455656361,
+   "premium_bible": 1.2776037588097102,
+   "reduction_bible": 0.18975380529165387
+  },
+  "Ukranian-NT": {
+   "iso": "ukr",
+   "udhr_tokens": 3468,
+   "udhr_tokens_ext": 3369,
+   "premium_udhr": 1.7541729893778453,
+   "reduction_udhr": 0.028546712802768215,
+   "premium_bible": 1.2731989036805011,
+   "reduction_bible": 0.19502319263986057
+  },
+  "Wolof-NT": {
+   "iso": "wol",
+   "udhr_tokens": 3697,
+   "udhr_tokens_ext": 2954,
+   "premium_udhr": 1.870005058168943,
+   "reduction_udhr": 0.20097376251014332,
+   "premium_bible": 1.5017434210526315,
+   "reduction_bible": 0.2961251177359647
+  },
+  "Zulu-NT": {
+   "iso": "zul",
+   "udhr_tokens": 3227,
+   "udhr_tokens_ext": 3048,
+   "premium_udhr": 1.6322711178553364,
+   "reduction_udhr": 0.0554694762937713,
+   "premium_bible": 1.2046463064474027,
+   "reduction_bible": 0.19547670639219938
+  }
+ }
+}
