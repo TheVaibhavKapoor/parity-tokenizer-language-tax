@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  :root { --ink:#0C1126; --sky:#4CC9F0; --pink:#FF5D8F; --gold:#F2B705; --muted:#8E95AE; --card:#151C38; --edge:#28315A; }
+  html,body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--ink); }
+  body { font-family: Inter, sans-serif; color:#fff; }
+  .layer { position:absolute; inset:0; display:none; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .am { font-family: FreeSerif, serif; }
+  .center { position:absolute; left:0; right:0; text-align:center; }
+  .sk { color:var(--sky); }
+  .pk { color:var(--pink); }
+  .glow { position:absolute; width:1500px; height:1500px; left:210px; top:-260px; border-radius:50%;
+          background:radial-gradient(circle, rgba(76,201,240,0.12), rgba(12,17,38,0) 60%); }
+  .kicker { position:absolute; left:120px; top:70px; font-size:26px; letter-spacing:6px; font-weight:700; color:var(--pink); }
+  .kicker span { color:var(--muted); font-weight:500; }
+  .h1 { font-size:72px; font-weight:800; letter-spacing:-2px; }
+  .cap { font-size:32px; color:var(--muted); }
+  .sub { position:absolute; left:160px; right:160px; bottom:52px; text-align:center; font-size:34px; line-height:46px;
+         color:#E8EBF5; font-weight:500; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .card { position:absolute; border-radius:24px; background:var(--card); border:2px solid var(--edge); box-sizing:border-box; }
+  .chip { position:absolute; width:34px; height:30px; border-radius:7px; }
+  .bar { position:absolute; border-radius:12px; }
+  .pill { display:inline-block; padding:10px 26px; border-radius:30px; border:2px solid var(--sky); color:var(--sky); font-size:28px; font-weight:700; letter-spacing:1px; }
+  .dot { position:absolute; width:12px; height:12px; border-radius:50%; margin:-6px 0 0 -6px; }
+  .tile { position:absolute; border-radius:28px; background:var(--card); border:2px solid var(--edge); box-sizing:border-box; padding:46px; }
+</style></head>
+<body>
+<div class="glow"></div>
+
+<!-- ============ 1. PROBLEM ============ -->
+<div class="layer" id="problem">
+  <div class="kicker">01 &nbsp;THE PROBLEM</div>
+  <div id="p_a">
+    <div class="center cap" style="top:150px">Mark 1:1 · GPT-4o tokenizer (o200k_base)</div>
+    <div class="card" id="p_en" style="left:160px;top:240px;width:1600px;height:250px;padding:30px 40px">
+      <div class="cap" style="font-size:24px">English</div>
+      <div style="font-size:38px;margin-top:8px">The beginning of the gospel of Jesus Christ, the Son of God;</div>
+      <div id="ch_en" style="position:absolute;left:40px;top:150px;width:1200px;height:60px"></div>
+      <div class="h1 sk" id="n_en" style="position:absolute;right:40px;top:130px;font-size:72px">14</div></div>
+    <div class="card" id="p_am" style="left:160px;top:520px;width:1600px;height:330px;padding:30px 40px">
+      <div class="cap" style="font-size:24px">Amharic</div>
+      <div class="am" style="font-size:44px;margin-top:8px">የእግዚአብሔር ልጅ የኢየሱስ ክርስቶስ ወንጌል መጀመሪያ።</div>
+      <div id="ch_am" style="position:absolute;left:40px;top:150px;width:1300px;height:160px"></div>
+      <div class="h1 pk" id="n_am" style="position:absolute;right:40px;top:180px;font-size:72px">65</div></div>
+  </div>
+  <div id="p_b">
+    <div class="center h1" id="p_t1" style="top:280px;font-size:64px">Tokens are what you <span class="sk">pay</span> for,</div>
+    <div class="center h1" id="p_t2" style="top:390px;font-size:64px">what you <span class="sk">wait</span> for,</div>
+    <div class="center h1" id="p_t3" style="top:500px;font-size:64px">and what <span class="sk">fills the window</span>.</div>
+    <div class="center" id="p_tax" style="top:660px;font-size:54px;font-weight:800">Some languages pay a <span class="pk">tax</span>.</div>
+  </div>
+</div>
+
+<!-- ============ 2. CONTEXT ============ -->
+<div class="layer" id="context">
+  <div class="kicker">02 &nbsp;THE CONTEXT</div>
+  <div class="center cap" style="top:150px">102 languages · same verses · tokens vs English (log scale)</div>
+  <div id="plot" style="position:absolute;left:240px;top:240px;width:1100px;height:560px"></div>
+  <div id="c_med" style="position:absolute;left:1420px;top:300px;width:440px">
+    <div class="cap" style="font-size:26px">median language</div>
+    <div style="font-size:64px;font-weight:800;margin-top:6px"><span style="color:#A3A8B8">1.91×</span> → <span class="sk">1.50×</span></div>
+    <div class="cap" style="font-size:24px;margin-top:6px">GPT-4 → GPT-4o tokenizer</div></div>
+  <div id="c_bad" style="position:absolute;left:1420px;top:540px;width:440px">
+    <div style="font-size:64px;font-weight:800" class="pk">29%</div>
+    <div style="font-size:30px;font-weight:600">still pay double</div>
+    <div class="cap" style="font-size:24px;margin-top:10px">Ojibwa: 9.2× → <b class="pk">9.8×</b></div></div>
+</div>
+
+<!-- ============ 3. SOLUTION ============ -->
+<div class="layer" id="solution">
+  <div class="kicker">03 &nbsp;THE IDEA <span>· PARITY</span></div>
+  <div id="s_a">
+    <div class="center cap" style="top:170px">Illustration · a frozen tokenizer, plus merges learned from one language's own text</div>
+    <div id="s_row" style="position:absolute;left:260px;top:380px;width:1400px;height:120px"></div>
+    <div class="center" id="s_lab" style="top:560px;font-size:40px;font-weight:600">frozen <span class="sk">o200k_base</span> &nbsp;+&nbsp; <span class="pk">K new merges</span> for one language</div>
+    <div class="center cap" id="s_lab2" style="top:640px">no retraining of the tokenizer · learned on other books, tested on Mark and Romans</div>
+  </div>
+  <div id="s_b">
+    <div id="logo" style="position:absolute;left:50%;top:300px;transform:translateX(-50%)"></div>
+    <div class="center" id="s_pre" style="top:560px"><span class="pill">HYPOTHESES WRITTEN DOWN BEFORE RUNNING IT</span></div>
+  </div>
+</div>
+
+<!-- ============ 4. RESULTS ============ -->
+<div class="layer" id="results">
+  <div class="kicker">04 &nbsp;THE RESULTS</div>
+  <div id="r_a">
+    <div class="center cap" style="top:170px">Held-out tokens saved with 1,000 extra merges</div>
+    <div id="rbars"></div>
+  </div>
+  <div id="r_b">
+    <div class="center cap" style="top:170px">Mark 1:1, tokens</div>
+    <div id="rmk"></div>
+  </div>
+  <div id="r_c">
+    <div class="center" style="top:170px;font-size:40px;font-weight:700;letter-spacing:2px;color:var(--gold)">ONE HONEST CATCH</div>
+    <div class="tile" id="r_c1" style="left:260px;top:290px;width:640px;height:400px">
+      <div class="cap" style="font-size:26px">high-tax languages, same Bible domain</div>
+      <div class="h1 sk" style="font-size:130px;margin-top:20px">−41%</div></div>
+    <div class="tile" id="r_c2" style="left:1020px;top:290px;width:640px;height:400px">
+      <div class="cap" style="font-size:26px">same merges, on the UN Declaration of Human Rights</div>
+      <div class="h1" style="font-size:130px;margin-top:20px;color:var(--gold)">−31%</div></div>
+    <div class="center cap" id="r_c3" style="top:740px;font-size:28px">exploratory · 10 high-tax languages with both texts · English: 0% (its merges were Bible words like “saith”)</div>
+  </div>
+</div>
+
+<!-- ============ 5. OUTRO ============ -->
+<div class="layer" id="outro">
+  <div id="o_a">
+    <div class="center h1" id="o_b1" style="top:330px;font-size:80px">Spend vocabulary <span class="pk">where the tax is</span>.</div>
+    <div class="center" id="o_b2" style="top:480px;font-size:46px;font-weight:600;color:#cfd3e2">Learn it from your own text.</div>
+  </div>
+  <div id="o_b">
+    <div id="logo2" style="position:absolute;left:50%;top:250px;transform:translateX(-50%)"></div>
+    <div class="center" id="o_tag" style="top:520px;font-size:44px;font-weight:600">The same words, the same token bill.</div>
+    <div class="center" id="o_pc" style="top:620px;font-size:36px;color:var(--muted)">Paper · code · Colab. Open source.</div>
+    <div class="center mono" id="o_url" style="top:700px;font-size:36px;color:var(--sky)">github.com/TheVaibhavKapoor/parity-tokenizer-language-tax</div>
+  </div>
+</div>
+
+<div class="sub" id="sub"></div>
+
+<script>
+const TL = /*TIMELINE*/null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3);};
+const fi=(t,a,d=0.45)=>ease((t-a)/d);
+const $=id=>document.getElementById(id);
+function set(el,o,dy=0){if(el.dataset.base===undefined)el.dataset.base=el.style.transform||"";el.style.opacity=o;el.style.transform=`${el.dataset.base} translateY(${dy}px)`;}
+function rise(el,t,a,d=0.45){const e=fi(t,a,d);set(el,e,26*(1-e));return e;}
+function group(el,t,a,b){const on=t>=a&&t<b;el.style.display=on?"block":"none";if(on)el.style.opacity=Math.min(fi(t,a,0.3),clamp((b-t)/0.3));return on;}
+
+// ---------- real data (results/results.json; Mark 1:1 counts from o200k_base and a 1,000-merge Amharic extension) ----------
+const PREM=[[1.814, 0.909], [1.042, 0.929], [0.971, 0.967], [2.313, 0.984], [1.225, 0.984], [1.0, 1.0], [1.178, 1.008], [1.225, 1.034], [1.678, 1.088], [1.215, 1.092], [1.297, 1.101], [1.258, 1.113], [1.329, 1.119], [1.269, 1.12], [1.325, 1.18], [1.356, 1.196], [1.406, 1.198], [1.524, 1.205], [1.495, 1.211], [1.449, 1.214], [1.897, 1.233], [2.457, 1.242], [1.42, 1.246], [2.0, 1.273], [1.68, 1.278], [1.749, 1.278], [1.521, 1.283], [1.722, 1.305], [3.728, 1.309], [1.631, 1.316], [1.687, 1.322], [1.598, 1.322], [1.707, 1.325], [1.681, 1.332], [1.67, 1.339], [1.525, 1.345], [1.654, 1.347], [2.038, 1.36], [2.113, 1.372], [1.789, 1.386], [1.785, 1.402], [1.537, 1.42], [1.842, 1.444], [1.822, 1.456], [1.723, 1.462], [1.592, 1.463], [1.827, 1.468], [1.727, 1.474], [1.64, 1.485], [1.636, 1.486], [6.692, 1.494], [1.807, 1.499], [1.679, 1.502], [1.927, 1.527], [1.701, 1.529], [1.774, 1.538], [1.761, 1.541], [1.894, 1.583], [4.364, 1.608], [2.064, 1.608], [1.763, 1.655], [2.449, 1.657], [7.082, 1.68], [2.058, 1.711], [7.447, 1.718], [3.46, 1.729], [6.724, 1.783], [2.019, 1.79], [1.996, 1.815], [5.399, 1.882], [4.107, 1.885], [8.312, 1.957], [2.246, 2.009], [2.369, 2.059], [2.351, 2.091], [2.342, 2.106], [2.344, 2.156], [2.762, 2.211], [2.572, 2.281], [2.535, 2.282], [2.514, 2.283], [2.793, 2.323], [2.463, 2.323], [2.712, 2.439], [2.705, 2.484], [2.913, 2.603], [9.128, 2.623], [2.873, 2.722], [3.042, 2.818], [3.234, 3.022], [3.274, 3.099], [3.949, 3.334], [3.624, 3.448], [4.63, 4.052], [5.481, 4.106], [4.438, 4.2], [4.941, 4.264], [4.407, 4.424], [7.253, 6.79], [6.679, 7.194], [8.316, 8.422], [9.193, 9.786]];   // [cl100k, o200k] per language, sorted by o200k
+const GAP=[["High-tax languages (≥ 2×), median",46.7,"#FF5D8F"],["Lower-tax languages (< 1.5×), median",17.0,"#4CC9F0"],["English",3.5,"#A3A8B8"]];
+const LOGO=(w)=>`<svg width="${w}" height="${w*200/900}" viewBox="0 0 720 160"><rect x="8" y="8" width="144" height="144" rx="36" fill="#151C38" stroke="#28315A" stroke-width="3"/>
+ <rect x="30" y="52" width="46" height="20" rx="6" fill="#4CC9F0"/><rect x="82" y="52" width="48" height="20" rx="6" fill="#4CC9F0"/>
+ <rect x="30" y="88" width="62" height="20" rx="6" fill="#FF5D8F"/><rect x="98" y="88" width="32" height="20" rx="6" fill="#FF5D8F"/>
+ <text x="182" y="112" font-family="Inter" font-size="86" font-weight="800" fill="#fff" letter-spacing="-2">Parity</text></svg>`;
+
+// ---------- static DOM ----------
+let ce=""; for(let i=0;i<14;i++) ce+=`<div class="chip" id="ce${i}" style="left:${i*40}px;top:10px;background:#4CC9F0"></div>`; $("ch_en").innerHTML=ce;
+let ca=""; for(let i=0;i<65;i++) ca+=`<div class="chip" id="ca${i}" style="left:${(i%30)*40}px;top:${Math.floor(i/30)*40}px;background:#FF5D8F"></div>`; $("ch_am").innerHTML=ca;
+const PW=1100, PH=500, LO=Math.log(0.8), HI=Math.log(12), Y=v=>PH*(1-(Math.log(v)-LO)/(HI-LO)), X=i=>PW*(i+0.5)/PREM.length;
+let pl=`<div style="position:absolute;left:0;top:${Y(1)}px;width:${PW}px;height:2px;background:#3A4370"></div>`;
+pl+=`<div style="position:absolute;left:0;top:${Y(2)}px;width:${PW}px;border-top:2px dashed #FF5D8F;opacity:.6"></div>`;
+[1,2,4,8].forEach(v=>{pl+=`<div class="cap" style="position:absolute;left:-80px;width:60px;text-align:right;top:${Y(v)-14}px;font-size:22px">${v}×</div>`;});
+PREM.forEach(([c,o],i)=>{ pl+=`<div class="dot" id="dc${i}" style="left:${X(i)}px;top:${Y(c)}px;background:#6B7190"></div>`;
+  pl+=`<div class="dot" id="do${i}" style="left:${X(i)}px;top:${Y(o)}px;background:#4CC9F0"></div>`; });
+pl+=`<div id="lg" style="position:absolute;left:10px;top:-10px;font-size:22px"><span style="color:#8E95AE">● GPT-4 (cl100k)</span> &nbsp; <span class="sk">● GPT-4o (o200k)</span></div>`;
+pl+=`<div class="pk" id="ojl" style="position:absolute;left:${X(PREM.length-1)-160}px;top:${Y(9.8)-46}px;font-size:24px;font-weight:700">Ojibwa 9.8×</div>`;
+$("plot").innerHTML=pl;
+let sr=""; const seg=[[0,3],[3,2],[5,4],[9,2],[11,3],[14,2],[16,3],[19,2],[21,3],[23,2]];
+for(let i=0;i<26;i++) sr+=`<div class="chip" id="sc${i}" style="left:${i*52}px;top:40px;width:44px;height:44px;background:#FF5D8F"></div>`;
+$("s_row").innerHTML=sr;
+let rb=""; GAP.forEach(([n,v,c],i)=>{const y=330+i*150;
+  rb+=`<div style="position:absolute;left:160px;top:${y+18}px;width:560px;text-align:right;color:#cfd3e2;font-size:30px">${n}</div>`;
+  rb+=`<div class="bar" id="rb${i}" style="left:760px;top:${y}px;height:80px;background:${c}"></div>`;
+  rb+=`<div id="rv${i}" style="position:absolute;top:${y+12}px;font-size:44px;font-weight:800">−${v}%</div>`;});
+$("rbars").innerHTML=rb;
+let r2=""; [["English",14,"#4CC9F0"],["Amharic, GPT-4o",65,"#FF5D8F"],["Amharic + Parity",15,"#F2B705"]].forEach(([n,v,c],i)=>{const y=330+i*150;
+  r2+=`<div style="position:absolute;left:160px;top:${y+18}px;width:500px;text-align:right;color:#cfd3e2;font-size:32px">${n}</div>`;
+  r2+=`<div class="bar" id="rc${i}" style="left:700px;top:${y}px;height:80px;background:${c}"></div>`;
+  r2+=`<div id="rw${i}" style="position:absolute;top:${y+12}px;font-size:44px;font-weight:800">${v}</div>`;});
+$("rmk").innerHTML=r2;
+$("logo").innerHTML=LOGO(900); $("logo2").innerHTML=LOGO(900);
+
+window.DURATION = TL.duration;
+window.renderAt=function(t){
+  const S={}; TL.scenes.forEach(s=>S[s.id]=s);
+  for(const s of TL.scenes){ const el=$(s.id); const on=t>=s.start&&t<s.end; el.style.display=on?"block":"none";
+    if(on) el.style.opacity = s.id==="outro" ? fi(t,s.start,0.4) : Math.min(fi(t,s.start,0.35), clamp((s.end-t)/0.35)); }
+  const sub=TL.subs.find(x=>t>=x.t0-0.15&&t<x.t1+0.25); $("sub").textContent=sub?sub.text:"";
+  $("sub").style.opacity=sub?Math.min(fi(t,sub.t0-0.15,0.15),clamp((sub.t1+0.25-t)/0.15)):0;
+
+  // ---- 1. problem
+  let s=S.problem, q=s.cues;
+  if(group($("p_a"),t,s.start,q[1])){ rise($("p_en"),t,q[0]+0.2); rise($("p_am"),t,q[0]+1.6);
+    for(let i=0;i<14;i++) $("ce"+i).style.opacity=fi(t,q[0]+4.6+i*0.05,0.2);
+    $("n_en").style.opacity=fi(t,q[0]+5.4,0.3);
+    for(let i=0;i<65;i++) $("ca"+i).style.opacity=fi(t,q[0]+7.0+i*0.035,0.2);
+    $("n_am").style.opacity=fi(t,q[0]+9.4,0.3); }
+  if(group($("p_b"),t,q[1],s.end)){ rise($("p_t1"),t,q[1]+0.2); rise($("p_t2"),t,q[1]+1.8); rise($("p_t3"),t,q[1]+3.0); rise($("p_tax"),t,q[1]+5.6); }
+  // ---- 2. context
+  s=S.context; q=s.cues;
+  PREM.forEach((p,i)=>{ $("dc"+i).style.opacity=fi(t,q[0]+0.6+i*0.012,0.25); $("do"+i).style.opacity=fi(t,q[0]+5.2+i*0.012,0.25); });
+  $("lg").style.opacity=fi(t,q[0]+0.4,0.3);
+  rise($("c_med"),t,q[0]+7.5); rise($("c_bad"),t,q[1]+4.2); $("ojl").style.opacity=fi(t,q[1]+1.6,0.3);
+  // ---- 3. solution
+  s=S.solution; q=s.cues;
+  if(group($("s_a"),t,s.start,q[1])){
+    const m=fi(t,q[0]+3.6,1.6);  // merges happen
+    let x=0, k=0;
+    seg.forEach(([a,n],j)=>{ for(let i=0;i<n;i++){ const e=$("sc"+(a+i)); const w=44; const tx = (a+i)*52;
+        const merged = j*120 + i*(w/n);  // target: one block per segment
+        e.style.left=(tx+(merged-tx)*m)+"px"; e.style.width=(w+ (i==0? (110-w)*m : 0))+"px";
+        e.style.opacity = i==0 ? 1 : 1-m; e.style.background = m>0.5 && i==0 ? "#F2B705" : "#FF5D8F"; } });
+    for(let i=23;i<26;i++){ $("sc"+i).style.opacity=0; }
+    rise($("s_lab"),t,q[0]+1.0); rise($("s_lab2"),t,q[0]+5.0); }
+  if(group($("s_b"),t,q[1],s.end)){ const l=fi(t,q[1],0.5); $("logo").style.opacity=l; $("logo").style.transform=`translateX(-50%) scale(${0.94+0.06*l})`; rise($("s_pre"),t,q[1]+2.2); }
+  // ---- 4. results
+  s=S.results; q=s.cues;
+  if(group($("r_a"),t,s.start,q[1])){ GAP.forEach(([n,v],i)=>{ const g=ease((t-q[0]-1.2-i*1.6)/0.9); const W=v*20*g; $("rb"+i).style.width=W+"px"; $("rv"+i).style.left=(780+W)+"px"; $("rv"+i).style.opacity=g; }); }
+  if(group($("r_b"),t,q[1],q[2])){ [14,65,15].forEach((v,i)=>{ const at=[q[1]+0.3,q[1]+0.3,q[1]+1.6][i]; const g=ease((t-at)/0.8); const W=v*14*g;
+      $("rc"+i).style.width=W+"px"; $("rw"+i).style.left=(720+W)+"px"; $("rw"+i).style.opacity=g; }); }
+  if(group($("r_c"),t,q[2],s.end)){ rise($("r_c1"),t,q[2]+3.6); rise($("r_c2"),t,q[2]+6.4); rise($("r_c3"),t,q[2]+8.0); }
+  // ---- 5. outro
+  s=S.outro; q=s.cues;
+  if(group($("o_a"),t,s.start,q[1])){ rise($("o_b1"),t,q[0]+0.1); rise($("o_b2"),t,q[0]+1.8); }
+  if(t>=q[1]){ $("o_b").style.display="block"; const u=t-q[1]; const l=fi(u,0.0,0.5); $("logo2").style.opacity=l;
+    $("logo2").style.transform=`translateX(-50%) scale(${0.94+0.06*l})`;
+    rise($("o_tag"),t,q[1]+0.6); rise($("o_pc"),t,q[1]+3.6); rise($("o_url"),t,q[1]+4.0); } else $("o_b").style.display="none";
+};
+renderAt(0);
+</script>
+</body></html>
