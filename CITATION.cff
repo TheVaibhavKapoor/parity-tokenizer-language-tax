@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Parity: Per-Language Merges Cut the Tokenizer Language Tax. A Pre-Registered Test on 102 Languages"
+authors:
+  - family-names: Kapoor
+    given-names: Vaibhav
+year: 2026
+url: "https://github.com/TheVaibhavKapoor/parity-tokenizer-language-tax"
+license: MIT

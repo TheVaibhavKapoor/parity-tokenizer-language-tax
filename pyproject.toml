@@ -1,0 +1,19 @@
+[project]
+name = "parity-tokenizer-language-tax"
+version = "0.1.0"
+description = "Measure the tokenizer language tax, and cut it by learning per-language merges on top of a frozen BPE tokenizer."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["tiktoken>=0.7", "regex"]
+keywords = ["llm", "tokenizer", "tokenization", "multilingual", "bpe", "fairness", "low-resource-languages", "tiktoken"]
+
+[project.optional-dependencies]
+experiments = ["numpy>=2.0", "tokenizers>=0.19", "matplotlib>=3.8"]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["parity"]
+
+[tool.setuptools.package-data]
+parity = ["bible_files.json"]
