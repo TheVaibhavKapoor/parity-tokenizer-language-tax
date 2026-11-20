@@ -1,0 +1,1014 @@
+{
+ "k": 1000,
+ "n_high_tax": 30,
+ "merge_exhaustion": {
+  "n_languages_below_10000": 30,
+  "merges_learned": {
+   "Akawaio-NT": 5401,
+   "Aukan-NT": 1902,
+   "Cabecar-NT": 6149,
+   "Cakchiquel-NT": 7197,
+   "Chamorro-PART": 7064,
+   "Chinantec-NT": 8701,
+   "Chinese": 2790,
+   "Creole": 7014,
+   "Dinka-NT": 4155,
+   "English": 5931,
+   "English-WEB": 5220,
+   "Estonian-PART": 9968,
+   "Ewe-NT": 7707,
+   "Gaelic-PART": 0,
+   "Galela-NT": 8293,
+   "Jakalteko-NT": 9025,
+   "K'iche'-NT": 7880,
+   "K'iche'-NT-SIL": 6275,
+   "Lukpa-NT": 5094,
+   "Mam-NT": 7895,
+   "Manx-PART": 3289,
+   "Maori": 7364,
+   "Quichua-NT": 9180,
+   "Romani-NT": 4896,
+   "Tachelhit-NT": 8565,
+   "Uma-NT": 5624,
+   "Uspanteco-NT": 7216,
+   "Vietnamese": 4116,
+   "Wolof-NT": 5083,
+   "Zarma": 8958
+  },
+  "n_below_3000": 3,
+  "n_below_1000": 1,
+  "zero_train_verses": [
+   "Gaelic-PART"
+  ]
+ },
+ "spearman_premium_vs_saving_k1000": {
+  "all_102": 0.9004359602150963,
+  "without_english": 0.8992661619103086,
+  "high_tax_only": 0.850055617352614
+ },
+ "udhr_vs_bible_premium_ratio": {
+  "n": 58,
+  "median": 1.271077027024074,
+  "q10": 1.0272092956542656,
+  "q90": 1.4434657631088927,
+  "share_within_20pct": 0.3103448275862069
+ },
+ "per_language": {
+  "Achuar-NT": {
+   "base_tokens": 66915,
+   "train_verses": 6587,
+   "size_ablation": {
+    "500": 0.3676305761040125,
+    "1000": 0.37599940222670547,
+    "3000": 0.3801389822909661
+   },
+   "no_matthew_luke": {
+    "train_verses": 4435,
+    "reduction": 0.3771501158185758
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 33505,
+     "vs_o200k_plus_1000": 0.8115734909408003,
+     "premium_vs_english_o200k": 1.0932197859566692
+    },
+    "32000": {
+     "learned_vocab": 25882,
+     "tokens": 30850,
+     "vs_o200k_plus_1000": 0.747262862125763,
+     "premium_vs_english_o200k": 1.0065909684155574
+    }
+   },
+   "reduction_k1000_main": 0.3830381827691848,
+   "tokens_k1000_main": 41284
+  },
+  "Aguaruna-NT": {
+   "base_tokens": 64045,
+   "train_verses": 6836,
+   "size_ablation": {
+    "500": 0.3340619876649231,
+    "1000": 0.3457412756655477,
+    "3000": 0.3518307440081193
+   },
+   "no_matthew_luke": {
+    "train_verses": 4614,
+    "reduction": 0.3487703958154422
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 32443,
+     "vs_o200k_plus_1000": 0.7831933178833527,
+     "premium_vs_english_o200k": 1.0585682589402245
+    },
+    "32000": {
+     "learned_vocab": 32000,
+     "tokens": 28670,
+     "vs_o200k_plus_1000": 0.692110853611433,
+     "premium_vs_english_o200k": 0.9354607152179587
+    }
+   },
+   "reduction_k1000_main": 0.3532047778905457,
+   "tokens_k1000_main": 41424
+  },
+  "Akawaio-NT": {
+   "base_tokens": 92328,
+   "train_verses": 6629,
+   "size_ablation": {
+    "500": 0.4879018282644485,
+    "1000": 0.49133523958062564,
+    "3000": 0.4950935794125293
+   },
+   "no_matthew_luke": {
+    "train_verses": 4414,
+    "reduction": 0.4923425179793779
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 49802,
+     "vs_o200k_plus_1000": 1.0696076115203712,
+     "premium_vs_english_o200k": 1.6249673714434874
+    },
+    "32000": {
+     "learned_vocab": 8699,
+     "tokens": 49760,
+     "vs_o200k_plus_1000": 1.0687055690384657,
+     "premium_vs_english_o200k": 1.6235969720699557
+    }
+   },
+   "reduction_k1000_main": 0.4957001126418854,
+   "tokens_k1000_main": 46561
+  },
+  "Amharic": {
+   "base_tokens": 121972,
+   "train_verses": 29499,
+   "size_ablation": {
+    "500": 0.702070967107205,
+    "1000": 0.7074164562358574,
+    "3000": 0.7090971698422589
+   },
+   "no_matthew_luke": {
+    "train_verses": 27330,
+    "reduction": 0.7095152985931197
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 23714,
+     "vs_o200k_plus_1000": 0.6749971535921667,
+     "premium_vs_english_o200k": 0.7737535891412164
+    },
+    "32000": {
+     "learned_vocab": 32000,
+     "tokens": 19580,
+     "vs_o200k_plus_1000": 0.5573266537629512,
+     "premium_vs_english_o200k": 0.6388671365178804
+    }
+   },
+   "reduction_k1000_main": 0.7119666808775784,
+   "tokens_k1000_main": 35132
+  },
+  "Amuzgo-NT": {
+   "base_tokens": 125466,
+   "train_verses": 6783,
+   "size_ablation": {
+    "500": 0.632123443801508,
+    "1000": 0.6381250697400093,
+    "3000": 0.6404763043374301
+   },
+   "no_matthew_luke": {
+    "train_verses": 4562,
+    "reduction": 0.6370251701656225
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 41837,
+     "vs_o200k_plus_1000": 0.9285967949571625,
+     "premium_vs_english_o200k": 1.3650809188201514
+    },
+    "32000": {
+     "learned_vocab": 19570,
+     "tokens": 40455,
+     "vs_o200k_plus_1000": 0.8979224930083899,
+     "premium_vs_english_o200k": 1.3199882537196554
+    }
+   },
+   "reduction_k1000_main": 0.6409066998230597,
+   "tokens_k1000_main": 45054
+  },
+  "Ashaninka-NT": {
+   "base_tokens": 64388,
+   "train_verses": 6693,
+   "size_ablation": {
+    "500": 0.37725973783934896,
+    "1000": 0.3818413368950736,
+    "3000": 0.3897931291545008
+   },
+   "no_matthew_luke": {
+    "train_verses": 4532,
+    "reduction": 0.3868577995899857
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 29421,
+     "vs_o200k_plus_1000": 0.749885303563236,
+     "premium_vs_english_o200k": 0.9599647611589663
+    },
+    "32000": {
+     "learned_vocab": 32000,
+     "tokens": 26336,
+     "vs_o200k_plus_1000": 0.6712545241372279,
+     "premium_vs_english_o200k": 0.8593056643174106
+    }
+   },
+   "reduction_k1000_main": 0.3906628564328757,
+   "tokens_k1000_main": 39234
+  },
+  "Aukan-NT": {
+   "base_tokens": 63697,
+   "train_verses": 6780,
+   "size_ablation": {
+    "500": 0.21960217906651802,
+    "1000": 0.225929007645572,
+    "3000": 0.2308428968397256
+   },
+   "no_matthew_luke": {
+    "train_verses": 4606,
+    "reduction": 0.2290531736188518
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 4175,
+     "tokens": 48609,
+     "vs_o200k_plus_1000": 0.9930945716795718,
+     "premium_vs_english_o200k": 1.5860415035238842
+    },
+    "32000": {
+     "learned_vocab": 4175,
+     "tokens": 48609,
+     "vs_o200k_plus_1000": 0.9930945716795718,
+     "premium_vs_english_o200k": 1.5860415035238842
+    }
+   },
+   "reduction_k1000_main": 0.23156506585867465,
+   "tokens_k1000_main": 48947
+  },
+  "Barasana-NT": {
+   "base_tokens": 115783,
+   "train_verses": 6515,
+   "size_ablation": {
+    "500": 0.5217778084865654,
+    "1000": 0.5230215143846679,
+    "3000": 0.5271412901721324
+   },
+   "no_matthew_luke": {
+    "train_verses": 4440,
+    "reduction": 0.5229265090730073
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 71098,
+     "vs_o200k_plus_1000": 1.3015175645742947,
+     "premium_vs_english_o200k": 2.319825110937092
+    },
+    "32000": {
+     "learned_vocab": 17180,
+     "tokens": 69930,
+     "vs_o200k_plus_1000": 1.2801361963864024,
+     "premium_vs_english_o200k": 2.2817149569303052
+    }
+   },
+   "reduction_k1000_main": 0.5281949854469137,
+   "tokens_k1000_main": 54627
+  },
+  "Burmese": {
+   "base_tokens": 80369,
+   "train_verses": 29818,
+   "size_ablation": {
+    "500": 0.48903184063507077,
+    "1000": 0.4979656335154101,
+    "3000": 0.5015988751881945
+   },
+   "no_matthew_luke": {
+    "train_verses": 27607,
+    "reduction": 0.5008274334631513
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 4408,
+     "tokens": 88058,
+     "vs_o200k_plus_1000": 2.2101247396029415,
+     "premium_vs_english_o200k": 2.873205429391804
+    },
+    "32000": {
+     "learned_vocab": 4408,
+     "tokens": 88058,
+     "vs_o200k_plus_1000": 2.2101247396029415,
+     "premium_vs_english_o200k": 2.873205429391804
+    }
+   },
+   "reduction_k1000_main": 0.504249150791972,
+   "tokens_k1000_main": 39843
+  },
+  "Cabecar-NT": {
+   "base_tokens": 69881,
+   "train_verses": 6843,
+   "size_ablation": {
+    "500": 0.4609121220360327,
+    "1000": 0.46513358423605844,
+    "3000": 0.47012778866930927
+   },
+   "no_matthew_luke": {
+    "train_verses": 4621,
+    "reduction": 0.46707974986047707
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 43298,
+     "vs_o200k_plus_1000": 1.172402588611194,
+     "premium_vs_english_o200k": 1.4127512398851474
+    },
+    "32000": {
+     "learned_vocab": 9081,
+     "tokens": 43194,
+     "vs_o200k_plus_1000": 1.169586526224581,
+     "premium_vs_english_o200k": 1.4093578700078309
+    }
+   },
+   "reduction_k1000_main": 0.4715158626808431,
+   "tokens_k1000_main": 36931
+  },
+  "Cakchiquel-NT": {
+   "base_tokens": 102197,
+   "train_verses": 6776,
+   "size_ablation": {
+    "500": 0.4562462694599646,
+    "1000": 0.4627141696918696,
+    "3000": 0.4645537540240907
+   },
+   "no_matthew_luke": {
+    "train_verses": 4554,
+    "reduction": 0.4615301819035784
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 48556,
+     "vs_o200k_plus_1000": 0.8900865229505792,
+     "premium_vs_english_o200k": 1.5843121900287132
+    },
+    "32000": {
+     "learned_vocab": 13397,
+     "tokens": 47905,
+     "vs_o200k_plus_1000": 0.8781529549787359,
+     "premium_vs_english_o200k": 1.5630709997389716
+    }
+   },
+   "reduction_k1000_main": 0.46620742291848094,
+   "tokens_k1000_main": 54552
+  },
+  "Camsa-NT": {
+   "base_tokens": 95204,
+   "train_verses": 5706,
+   "size_ablation": {
+    "500": 0.45161967984538465,
+    "1000": 0.45769085332549053,
+    "3000": 0.462196966514012
+   },
+   "no_matthew_luke": {
+    "train_verses": 3863,
+    "reduction": 0.45740725179614306
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 47507,
+     "vs_o200k_plus_1000": 0.9277804901865052,
+     "premium_vs_english_o200k": 1.5500848342469329
+    },
+    "32000": {
+     "learned_vocab": 30209,
+     "tokens": 43924,
+     "vs_o200k_plus_1000": 0.857806854799336,
+     "premium_vs_english_o200k": 1.4331767162620725
+    }
+   },
+   "reduction_k1000_main": 0.4621549514726272,
+   "tokens_k1000_main": 51205
+  },
+  "Cherokee-NT": {
+   "base_tokens": 220485,
+   "train_verses": 6846,
+   "size_ablation": {
+    "500": 0.826364605301948,
+    "1000": 0.828174252216704,
+    "3000": 0.8295122117150826
+   },
+   "no_matthew_luke": {
+    "train_verses": 4624,
+    "reduction": 0.8275937138580856
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 27091,
+     "vs_o200k_plus_1000": 0.7209846972721224,
+     "premium_vs_english_o200k": 0.8839402244844689
+    },
+    "32000": {
+     "learned_vocab": 32000,
+     "tokens": 24134,
+     "vs_o200k_plus_1000": 0.64228875582169,
+     "premium_vs_english_o200k": 0.7874575828765336
+    }
+   },
+   "reduction_k1000_main": 0.8295802435539833,
+   "tokens_k1000_main": 37575
+  },
+  "Chinantec-NT": {
+   "base_tokens": 200165,
+   "train_verses": 6749,
+   "size_ablation": {
+    "500": 0.6944420852796442,
+    "1000": 0.6960907251517499,
+    "3000": 0.6965503459645792
+   },
+   "no_matthew_luke": {
+    "train_verses": 4553,
+    "reduction": 0.6947917967676667
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 71931,
+     "vs_o200k_plus_1000": 1.1888438971985786,
+     "premium_vs_english_o200k": 2.347004698512138
+    },
+    "32000": {
+     "learned_vocab": 13854,
+     "tokens": 71300,
+     "vs_o200k_plus_1000": 1.178415007024213,
+     "premium_vs_english_o200k": 2.3264160793526494
+    }
+   },
+   "reduction_k1000_main": 0.6977243773886543,
+   "tokens_k1000_main": 60505
+  },
+  "Coptic-NT": {
+   "base_tokens": 258109,
+   "train_verses": 6846,
+   "size_ablation": {
+    "500": 0.8704035891813149,
+    "1000": 0.8710699743131778,
+    "3000": 0.8728870360971528
+   },
+   "no_matthew_luke": {
+    "train_verses": 4624,
+    "reduction": 0.871480653522349
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 22387,
+     "vs_o200k_plus_1000": 0.6845968013210605,
+     "premium_vs_english_o200k": 0.7304554946489167
+    },
+    "32000": {
+     "learned_vocab": 29122,
+     "tokens": 19885,
+     "vs_o200k_plus_1000": 0.6080853796519984,
+     "premium_vs_english_o200k": 0.6488188462542417
+    }
+   },
+   "reduction_k1000_main": 0.8733054639706481,
+   "tokens_k1000_main": 32701
+  },
+  "Ewe-NT": {
+   "base_tokens": 71181,
+   "train_verses": 6832,
+   "size_ablation": {
+    "500": 0.39434680602969896,
+    "1000": 0.4056841010943931,
+    "3000": 0.4088169595819109
+   },
+   "no_matthew_luke": {
+    "train_verses": 4614,
+    "reduction": 0.40545932201008694
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 40125,
+     "vs_o200k_plus_1000": 0.9550615285744889,
+     "premium_vs_english_o200k": 1.3092208300704777
+    },
+    "32000": {
+     "learned_vocab": 13001,
+     "tokens": 39630,
+     "vs_o200k_plus_1000": 0.9432794611191774,
+     "premium_vs_english_o200k": 1.293069694596711
+    }
+   },
+   "reduction_k1000_main": 0.40977227069021227,
+   "tokens_k1000_main": 42013
+  },
+  "Galela-NT": {
+   "base_tokens": 72688,
+   "train_verses": 6669,
+   "size_ablation": {
+    "500": 0.3060340083645169,
+    "1000": 0.3100099053488884,
+    "3000": 0.3145498569227383
+   },
+   "no_matthew_luke": {
+    "train_verses": 4475,
+    "reduction": 0.3102025093550518
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 44402,
+     "vs_o200k_plus_1000": 0.8926819461198231,
+     "premium_vs_english_o200k": 1.448773166275124
+    },
+    "32000": {
+     "learned_vocab": 15040,
+     "tokens": 43525,
+     "vs_o200k_plus_1000": 0.8750502613590672,
+     "premium_vs_english_o200k": 1.4201579222135212
+    }
+   },
+   "reduction_k1000_main": 0.3157054809597183,
+   "tokens_k1000_main": 49740
+  },
+  "Jakalteko-NT": {
+   "base_tokens": 76920,
+   "train_verses": 6778,
+   "size_ablation": {
+    "500": 0.45796931877275093,
+    "1000": 0.46277951118044724,
+    "3000": 0.4664846593863754
+   },
+   "no_matthew_luke": {
+    "train_verses": 4561,
+    "reduction": 0.4628965158606344
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 38486,
+     "vs_o200k_plus_1000": 0.9389577437298722,
+     "premium_vs_english_o200k": 1.255742625946228
+    },
+    "32000": {
+     "learned_vocab": 17461,
+     "tokens": 37509,
+     "vs_o200k_plus_1000": 0.9151214989753098,
+     "premium_vs_english_o200k": 1.2238645262333594
+    }
+   },
+   "reduction_k1000_main": 0.46713468538741554,
+   "tokens_k1000_main": 40988
+  },
+  "K'iche'-NT": {
+   "base_tokens": 67497,
+   "train_verses": 6404,
+   "size_ablation": {
+    "500": 0.3989362490184749,
+    "1000": 0.4050550394832363,
+    "3000": 0.4079736877194542
+   },
+   "no_matthew_luke": {
+    "train_verses": 4544,
+    "reduction": 0.40481799191075163
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 34635,
+     "vs_o200k_plus_1000": 0.8688072243822902,
+     "premium_vs_english_o200k": 1.130090054815975
+    },
+    "32000": {
+     "learned_vocab": 16880,
+     "tokens": 33760,
+     "vs_o200k_plus_1000": 0.846858146243572,
+     "premium_vs_english_o200k": 1.1015400678673974
+    }
+   },
+   "reduction_k1000_main": 0.4093811576810821,
+   "tokens_k1000_main": 39865
+  },
+  "K'iche'-NT-SIL": {
+   "base_tokens": 80597,
+   "train_verses": 6812,
+   "size_ablation": {
+    "500": 0.41115674280680425,
+    "1000": 0.41949452212861515,
+    "3000": 0.421256374306736
+   },
+   "no_matthew_luke": {
+    "train_verses": 4591,
+    "reduction": 0.41670285494497317
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 42208,
+     "vs_o200k_plus_1000": 0.9061594280684429,
+     "premium_vs_english_o200k": 1.377186113286348
+    },
+    "32000": {
+     "learned_vocab": 12474,
+     "tokens": 41711,
+     "vs_o200k_plus_1000": 0.8954893836278152,
+     "premium_vs_english_o200k": 1.3609697206995564
+    }
+   },
+   "reduction_k1000_main": 0.42207526334727097,
+   "tokens_k1000_main": 46579
+  },
+  "Kabyle-NT": {
+   "base_tokens": 62908,
+   "train_verses": 6826,
+   "size_ablation": {
+    "500": 0.3858968652635595,
+    "1000": 0.3924938004705284,
+    "3000": 0.3979462071596618
+   },
+   "no_matthew_luke": {
+    "train_verses": 4609,
+    "reduction": 0.3946715839002989
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 43720,
+     "vs_o200k_plus_1000": 1.159558667515383,
+     "premium_vs_english_o200k": 1.4265204907334899
+    },
+    "32000": {
+     "learned_vocab": 14877,
+     "tokens": 42875,
+     "vs_o200k_plus_1000": 1.1371472522809252,
+     "premium_vs_english_o200k": 1.3989493604802923
+    }
+   },
+   "reduction_k1000_main": 0.4006485661601068,
+   "tokens_k1000_main": 37704
+  },
+  "Lukpa-NT": {
+   "base_tokens": 102183,
+   "train_verses": 6839,
+   "size_ablation": {
+    "500": 0.6086824618576476,
+    "1000": 0.6124306391474119,
+    "3000": 0.6151903937054108
+   },
+   "no_matthew_luke": {
+    "train_verses": 4618,
+    "reduction": 0.6127633755125608
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 38878,
+     "vs_o200k_plus_1000": 0.9896901967772319,
+     "premium_vs_english_o200k": 1.2685330200991909
+    },
+    "32000": {
+     "learned_vocab": 8428,
+     "tokens": 38837,
+     "vs_o200k_plus_1000": 0.9886464883028282,
+     "premium_vs_english_o200k": 1.2671952492821719
+    }
+   },
+   "reduction_k1000_main": 0.6155622755252831,
+   "tokens_k1000_main": 39283
+  },
+  "Mam-NT": {
+   "base_tokens": 90649,
+   "train_verses": 6729,
+   "size_ablation": {
+    "500": 0.5284338492426833,
+    "1000": 0.5349424704078368,
+    "3000": 0.5382740019194916
+   },
+   "no_matthew_luke": {
+    "train_verses": 4515,
+    "reduction": 0.5351631016337742
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 35848,
+     "vs_o200k_plus_1000": 0.8568696816139211,
+     "premium_vs_english_o200k": 1.1696684938658313
+    },
+    "32000": {
+     "learned_vocab": 15423,
+     "tokens": 35102,
+     "vs_o200k_plus_1000": 0.839038148962616,
+     "premium_vs_english_o200k": 1.1453275907073872
+    }
+   },
+   "reduction_k1000_main": 0.5384836015841322,
+   "tokens_k1000_main": 41836
+  },
+  "Nahuatl-NT": {
+   "base_tokens": 68186,
+   "train_verses": 6757,
+   "size_ablation": {
+    "500": 0.40889625436306576,
+    "1000": 0.419734256298947,
+    "3000": 0.4224914205262077
+   },
+   "no_matthew_luke": {
+    "train_verses": 4545,
+    "reduction": 0.41891297333763533
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 30993,
+     "vs_o200k_plus_1000": 0.788325066768409,
+     "premium_vs_english_o200k": 1.0112568519968677
+    },
+    "32000": {
+     "learned_vocab": 24580,
+     "tokens": 28974,
+     "vs_o200k_plus_1000": 0.7369706219000381,
+     "premium_vs_english_o200k": 0.9453797963978073
+    }
+   },
+   "reduction_k1000_main": 0.4234153638576834,
+   "tokens_k1000_main": 39315
+  },
+  "Ojibwa-NT": {
+   "base_tokens": 299053,
+   "train_verses": 6838,
+   "size_ablation": {
+    "500": 0.8239375629069094,
+    "1000": 0.8254021862345471,
+    "3000": 0.8274820851153475
+   },
+   "no_matthew_luke": {
+    "train_verses": 4616,
+    "reduction": 0.826010774009958
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 36311,
+     "vs_o200k_plus_1000": 0.7037697451303421,
+     "premium_vs_english_o200k": 1.184775515531193
+    },
+    "32000": {
+     "learned_vocab": 32000,
+     "tokens": 32319,
+     "vs_o200k_plus_1000": 0.6263979067739122,
+     "premium_vs_english_o200k": 1.0545223179326546
+    }
+   },
+   "reduction_k1000_main": 0.8274720534487198,
+   "tokens_k1000_main": 51595
+  },
+  "Q'eqchi'": {
+   "base_tokens": 76140,
+   "train_verses": 29991,
+   "size_ablation": {
+    "500": 0.26032308904649326,
+    "1000": 0.26495928552666137,
+    "3000": 0.2708825847123719
+   },
+   "no_matthew_luke": {
+    "train_verses": 27769,
+    "reduction": 0.26200420278434466
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 55788,
+     "vs_o200k_plus_1000": 1.0037784734967072,
+     "premium_vs_english_o200k": 1.8202819107282693
+    },
+    "32000": {
+     "learned_vocab": 31173,
+     "tokens": 53908,
+     "vs_o200k_plus_1000": 0.9699521393357083,
+     "premium_vs_english_o200k": 1.7589402244844687
+    }
+   },
+   "reduction_k1000_main": 0.27005516154452325,
+   "tokens_k1000_main": 55578
+  },
+  "Syriac-NT": {
+   "base_tokens": 135593,
+   "train_verses": 6843,
+   "size_ablation": {
+    "500": 0.8064723105175046,
+    "1000": 0.808574188933057,
+    "3000": 0.8104916920489995
+   },
+   "no_matthew_luke": {
+    "train_verses": 4621,
+    "reduction": 0.8100196912819984
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 17737,
+     "vs_o200k_plus_1000": 0.6935288367546432,
+     "premium_vs_english_o200k": 0.5787327068650483
+    },
+    "32000": {
+     "learned_vocab": 21714,
+     "tokens": 16142,
+     "vs_o200k_plus_1000": 0.6311632453567937,
+     "premium_vs_english_o200k": 0.5266901592273557
+    }
+   },
+   "reduction_k1000_main": 0.8113840684991114,
+   "tokens_k1000_main": 25575
+  },
+  "Tachelhit-NT": {
+   "base_tokens": 61223,
+   "train_verses": 6829,
+   "size_ablation": {
+    "500": 0.39084984401287093,
+    "1000": 0.3952599513254823,
+    "3000": 0.4036391552194437
+   },
+   "no_matthew_luke": {
+    "train_verses": 4613,
+    "reduction": 0.39882070463714614
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 45588,
+     "vs_o200k_plus_1000": 1.2529339013329668,
+     "premium_vs_english_o200k": 1.4874706342991386
+    },
+    "32000": {
+     "learned_vocab": 11189,
+     "tokens": 45234,
+     "vs_o200k_plus_1000": 1.2432046172873437,
+     "premium_vs_english_o200k": 1.475920125293657
+    }
+   },
+   "reduction_k1000_main": 0.40569720529866227,
+   "tokens_k1000_main": 36385
+  },
+  "Uma-NT": {
+   "base_tokens": 67641,
+   "train_verses": 6717,
+   "size_ablation": {
+    "500": 0.24319569491876225,
+    "1000": 0.24912405198030785,
+    "3000": 0.2530713620437308
+   },
+   "no_matthew_luke": {
+    "train_verses": 4525,
+    "reduction": 0.2510311793143212
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 53385,
+     "vs_o200k_plus_1000": 1.0587220371251784,
+     "premium_vs_english_o200k": 1.7418754894283477
+    },
+    "32000": {
+     "learned_vocab": 10527,
+     "tokens": 53109,
+     "vs_o200k_plus_1000": 1.053248453117563,
+     "premium_vs_english_o200k": 1.7328700078308537
+    }
+   },
+   "reduction_k1000_main": 0.25453497139309,
+   "tokens_k1000_main": 50424
+  },
+  "Uspanteco-NT": {
+   "base_tokens": 86374,
+   "train_verses": 6779,
+   "size_ablation": {
+    "500": 0.5078264292495427,
+    "1000": 0.511612290735638,
+    "3000": 0.5160233403570519
+   },
+   "no_matthew_luke": {
+    "train_verses": 4557,
+    "reduction": 0.5133026142126103
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 35960,
+     "vs_o200k_plus_1000": 0.8619573815287999,
+     "premium_vs_english_o200k": 1.1733228921952492
+    },
+    "32000": {
+     "learned_vocab": 13621,
+     "tokens": 35390,
+     "vs_o200k_plus_1000": 0.8482945420551787,
+     "premium_vs_english_o200k": 1.1547246149830332
+    }
+   },
+   "reduction_k1000_main": 0.516995855234214,
+   "tokens_k1000_main": 41719
+  },
+  "English": {
+   "base_tokens": 30648,
+   "train_verses": 29991,
+   "size_ablation": {
+    "500": 0.010734795092665061,
+    "1000": 0.018761419994779427,
+    "3000": 0.03210649960845735
+   },
+   "no_matthew_luke": {
+    "train_verses": 27769,
+    "reduction": 0.03070347167841292
+   },
+   "dedicated_bpe_tokens": {
+    "8000": {
+     "learned_vocab": 8000,
+     "tokens": 30039,
+     "vs_o200k_plus_1000": 1.0161012075905693,
+     "premium_vs_english_o200k": null
+    },
+    "32000": {
+     "learned_vocab": 20813,
+     "tokens": 29052,
+     "vs_o200k_plus_1000": 0.9827148800865947,
+     "premium_vs_english_o200k": null
+    }
+   },
+   "reduction_k1000_main": 0.03540198381623594,
+   "tokens_k1000_main": 29563
+  }
+ },
+ "summary_high_tax": {
+  "median_reduction_main": 0.46667105415294824,
+  "median_reduction_no_matthew_luke": 0.4622133488821064,
+  "max_abs_change_no_matthew_luke_pts": 0.8050958760178584,
+  "size_ablation_median": {
+   "500": 0.45710779411635777,
+   "1000": 0.46274684043615844,
+   "3000": 0.46551920670523306
+  },
+  "size_ablation_n": {
+   "500": 30,
+   "1000": 30,
+   "3000": 30
+  },
+  "dedicated_bpe_median_ratio_vs_o200k_plus_1000": {
+   "8000": 0.916969959127474,
+   "32000": 0.8868211693032755
+  }
+ },
+ "global_budget": {
+  "merges": 30000,
+  "reduction": {
+   "Achuar-NT": 0.37547635059403717,
+   "Aguaruna-NT": 0.34486689046763996,
+   "Akawaio-NT": 0.47480720908066887,
+   "Amharic": 0.775341881743351,
+   "Amuzgo-NT": 0.6429470932364146,
+   "Ashaninka-NT": 0.3752562589302354,
+   "Aukan-NT": 0.21043377239116445,
+   "Barasana-NT": 0.5286009172330999,
+   "Burmese": 0.6271323520262788,
+   "Cabecar-NT": 0.4416651164121864,
+   "Cakchiquel-NT": 0.46594322729630033,
+   "Camsa-NT": 0.4727847569429856,
+   "Cherokee-NT": 0.8306596820645396,
+   "Chinantec-NT": 0.704968401069118,
+   "Coptic-NT": 0.8760601141378255,
+   "Ewe-NT": 0.3795816299293351,
+   "Galela-NT": 0.2912860444640105,
+   "Jakalteko-NT": 0.45617524700988044,
+   "K'iche'-NT": 0.39140998859208553,
+   "K'iche'-NT-SIL": 0.4155241510229909,
+   "Kabyle-NT": 0.3730686081261525,
+   "Lukpa-NT": 0.6019885890999481,
+   "Mam-NT": 0.5332325784068219,
+   "Nahuatl-NT": 0.41551051535505823,
+   "Ojibwa-NT": 0.8385470134056505,
+   "Q'eqchi'": 0.327344365642238,
+   "Syriac-NT": 0.8021358034706807,
+   "Tachelhit-NT": 0.37913855903827,
+   "Uma-NT": 0.22656377049422682,
+   "Uspanteco-NT": 0.5143793271123255
+  },
+  "median_reduction": 0.4610592371530904,
+  "median_reduction_per_language_1000": 0.46667105415294824,
+  "n_languages_better_per_language": 20
+ }
+}
