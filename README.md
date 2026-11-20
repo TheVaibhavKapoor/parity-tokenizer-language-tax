@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>The same sentence costs up to 9.8× more tokens in some languages than in English, even on GPT-4o's tokenizer.<br>Parity adds 1,000 merges for one language on top of a frozen tokenizer and halves that language's token bill.</b>
+  <b>The same sentence costs up to 9.8× more tokens in some languages than in English, even on GPT-4o's tokenizer.<br>Parity adds 1,000 merges for one language on top of a frozen tokenizer and cuts the token bill of high-tax languages by a median 47%.</b>
 </p>
 
 <p align="center">
@@ -43,8 +43,9 @@ We measured the same verses in **102 languages** (verse-aligned Bible translatio
 
 * ❌ **H1, by a hair:** the median language pays **1.497×** on `o200k_base`, just under the pre-registered 1.5×. The worst pays **9.8×** (Ojibwa).
 * ✅ **H2: bigger vocabularies help most languages, not the worst.** The tax fell for 95% of languages from GPT-4's tokenizer to GPT-4o's, but 29% still pay ≥ 2×. Cherokee, Coptic, Ojibwa and Syriac got slightly *worse*.
-* ✅ **H3: a thousand merges halve the high tax.** For the 30 languages paying ≥ 2×, held-out tokens drop by a median **46.7%** [41.0, 52.3]. English drops by 3.5%. The saving tracks the tax (Spearman 0.90).
-* 🔍 **Exploratory: out of domain.** Applied to the UN Declaration of Human Rights, high-tax languages keep a 31% saving (vs 41% in domain). English keeps 0%, because its learned merges are Bible words like "saith". Learn merges from your own domain's text.
+* ✅ **H3: a thousand merges cut the high tax by almost half.** For the 30 languages paying ≥ 2×, held-out tokens drop by a median **46.7%** [41.0, 52.3]. English drops by 3.5%; other low-tax languages by a median 17%. The saving tracks the tax (Spearman 0.90 over all 102 languages, 0.85 within the high-tax group).
+* 🔍 **Exploratory: out of domain.** Applied to the UN Declaration of Human Rights, high-tax languages keep a 31% saving (vs 41% in domain). English keeps 0%, because its learned merges are Bible words like "saith". Learn merges from your own domain's text. Premium *levels* also shift across domains (a median 27% higher on the UDHR), even though their ranking holds.
+* 🔍 **Exploratory: robustness.** Leaving the other gospels out of training changes nothing (≤ 0.8 pts). 500 train verses are enough (45.7%). A tokenizer trained only on the language does just 8–11% better than `o200k_base` + 1,000 merges, and one shared 30,000-merge extension for all 30 languages does about as well as 1,000 merges each (46.1% vs 46.7%).
 
 <p align="center"><img src="paper/figures/fig2_reduction.png" width="640" alt="Token savings vs merges added"></p>
 
@@ -70,6 +71,7 @@ pip install -r requirements.txt
 python -m pytest -q tests                  # 5 tests
 python scripts/run_experiments.py          # downloads the corpus (102 languages), writes results/results.json
 python scripts/exploratory_udhr.py         # out-of-domain check on the UDHR (exploratory)
+python scripts/exploratory_validation.py   # robustness checks: leakage, train size, dedicated BPE, shared budget (exploratory, slower)
 python scripts/make_figures.py             # paper/figures/*.png and results/tables.md (every language)
 ```
 
@@ -79,10 +81,10 @@ The [Colab notebook](notebooks/parity_colab_demo.ipynb) runs on a free CPU. Pick
 
 ```
 parity/          extend.py (merge learning + encoding), tokenizers.py, data.py
-scripts/         run_experiments.py, exploratory_udhr.py, make_figures.py
+scripts/         run_experiments.py, exploratory_udhr.py, exploratory_validation.py, make_figures.py
 paper/           paper.md / .pdf, PREREGISTRATION.md, figures/
 literature/      review of 5 key papers on tokenization fairness
-results/         results.json (every language), tables.md, exploratory_udhr.json
+results/         results.json (every language), tables.md, exploratory_udhr.json, exploratory_validation.json
 notebooks/       Colab demo
 video/           script and source for the explainer video
 ```
