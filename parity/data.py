@@ -68,12 +68,11 @@ def iso(name: str) -> str | None:
         known = json.loads(path.read_text()) if path.exists() else {}
         if name in known:
             return known[name]
-    if True:
-        req = urllib.request.Request(f"{RAW}/{urllib.request.quote(name)}", headers={"Range": "bytes=0-4095"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            head = r.read().decode("utf-8", "ignore")
-        m = re.search(r"iso639=['\"]([a-z]{3})", head)
-        code = m.group(1) if m else None
+    req = urllib.request.Request(f"{RAW}/{urllib.request.quote(name)}", headers={"Range": "bytes=0-4095"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        head = r.read().decode("utf-8", "ignore")
+    m = re.search(r"iso639=['\"]([a-z]{3})", head)
+    code = m.group(1) if m else None
     with _ISO_LOCK:
         known = json.loads(path.read_text()) if path.exists() else {}
         known[name] = code

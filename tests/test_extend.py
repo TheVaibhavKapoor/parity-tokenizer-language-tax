@@ -11,8 +11,10 @@ BASE = 0x110000
 
 
 def test_learns_most_frequent_pair_first():
-    m = learn_merges(["ab ab ab cd"], split, encode, 1, BASE)
-    assert m == [(ord(" "), ord("a"))] or m == [(ord("a"), ord("b"))]
+    # pre-tokens "ab", " ab", " ab", " cd": (a, b) occurs 3 times, (" ", a) twice, the rest once
+    m = learn_merges(["ab ab ab cd"], split, encode, 2, BASE)
+    assert m[0] == (ord("a"), ord("b"))
+    assert m[1] == (ord(" "), BASE)          # then " " + the new "ab" token (2 occurrences)
 
 
 def test_merges_reduce_count_and_never_increase():
