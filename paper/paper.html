@@ -100,21 +100,32 @@ tokens by &lt; 10%.</li>
 <h1 id="related-work">3. Related work</h1>
 <p>Petrov et al. [1] and Ahia et al. [2] established the tax and its
 economic cost. Rust et al. [3] tied over-segmentation (fertility) to
-downstream quality. Chinese LLaMA [4] is the standard practical fix: add
-20k Chinese tokens to LLaMA’s vocabulary and continue pre-training. MYTE
-[5] redesigns byte encoding around morphemes and makes encodings shorter
-for all 99 languages it tests. Parity sits between these. It is a
-bolt-on to an existing tokenizer, like [4], and we measure it
-systematically across 102 languages on held-out text, with the budget K
-as a variable.</p>
+downstream quality. Chinese LLaMA [4] is the standard practical fix:
+train a 20k-entry Chinese SentencePiece model, merge it into LLaMA’s 32k
+vocabulary (about 18k new entries, 49,953 in total) and continue
+pre-training. MYTE [5] redesigns byte encoding around morphemes and
+makes encodings shorter for all 99 languages it tests. Parity-aware BPE
+[7] is the closest work: it changes the BPE training objective so that
+each merge helps the currently worst-compressed language, producing one
+shared vocabulary with more equal token counts. Yamaguchi et al. [8]
+show that vocabulary expansion for a target language can work with very
+little target text, and that a few hundred to a thousand new tokens are
+often enough. Parity sits between these. It is a bolt-on to an existing
+tokenizer, like [4], and we measure it systematically across 102
+languages on held-out text, with the budget K as a variable. Unlike [7],
+it adds merges per language on top of a frozen production tokenizer
+rather than training a new shared one.</p>
 <h1 id="method">4. Method</h1>
 <h2 id="data">4.1 Data</h2>
 <p>The multilingual Bible corpus [6]
 (<code>christos-c/bible-corpus</code>, commit <code>44e5fca</code>, CC0)
 has verses aligned by id across translations. We drop the four
 pre-tokenized duplicates and keep the <strong>102 languages</strong>
-that share at least 500 test verses with English. 44 of them have only
-the New Testament.</p>
+that share at least 500 test verses with English. 39 of them have only
+the New Testament, and 5 (<code>-PART</code>) have only parts of it. One
+of these, Gaelic-PART, contains only Mark, so it has no train verses and
+learns no merges; we keep it in the H1–H2 premium analysis but it
+contributes a saving of zero to the H3 summaries.</p>
 <ul>
 <li><strong>Test set:</strong> the books of Mark and Romans; only verses
 that also exist in English, 677–1,111 per language.</li>
@@ -140,12 +151,18 @@ are updated incrementally, and ties go to the pair seen first. To
 encode, we apply the base tokenizer and then the new merges in the order
 they were learned. New ids start after the base vocabulary, so base
 behaviour is unchanged, and the first k merges of a run form a valid
-smaller extension. Everything runs on a CPU: the analysis takes 4.7
-minutes for all 102 languages.</p>
+smaller extension. Learning stops early when no pair occurs at least
+twice: 30 of the 102 languages run out of merges before 10,000 (15 of
+the 30 high-tax languages; only Aukan stops before 3,000 among them, at
+1,902; English stops at 5,931). Their K = 3,000 and K = 10,000 results
+use all the merges they have. Everything runs on a CPU: the analysis
+takes 4.7 minutes for all 102 languages.</p>
 <h2 id="statistics">4.4 Statistics</h2>
 <ul>
 <li>Premium CIs: 1,000 bootstrap resamples of test verses.</li>
-<li>The H3 median CI: bootstrap over languages.</li>
+<li>The H3 median CI: bootstrap over languages. The pre-registration did
+not specify the resampling unit for this CI; we resample languages,
+which treats the 30 languages as the population of interest.</li>
 </ul>
 <h1 id="results">5. Results</h1>
 <figure>
@@ -207,8 +224,9 @@ clears the second condition easily. The tax is heavy-tailed:</p>
 the Americas (Chinantec 6.8×, Camsa 4.3×, Amuzgo 4.2×), and Amharic
 (4.1×).</li>
 <li><strong>Cheapest:</strong> some languages are <em>cheaper</em> than
-English because their text is shorter (Arabic 0.91×, Latin 0.93×, Hebrew
-0.98×).</li>
+English (Arabic 0.91×, Latin 0.93×, Hebrew 0.98×). Their translations
+use fewer characters for the same verses; we did not check whether
+verse-alignment differences contribute.</li>
 </ul>
 <h2
 id="h2-bigger-vocabularies-help-most-languages-not-the-worst-ones-supported">5.2
@@ -219,10 +237,12 @@ falls in <strong>95.1%</strong> of languages; Hebrew goes from 2.31× to
 0.98× and Arabic from 1.81× to 0.91×. Still, <strong>29.4%</strong> of
 languages pay at least 2×. Apart from English itself, the only languages
 that did <em>not</em> improve are among the most expensive: Ojibwa (9.19
-→ 9.79), Coptic, Cherokee and Syriac. The larger vocabulary was spent on
-languages that already had decent coverage.</p>
-<h2 id="h3-a-thousand-merges-halve-the-high-tax-supported">5.3 H3: a
-thousand merges halve the high tax (supported)</h2>
+→ 9.79), Coptic, Cherokee and Syriac. We cannot tell from token counts
+alone how the new vocabulary was allocated, but it did not reach these
+scripts.</p>
+<h2
+id="h3-a-thousand-merges-cut-the-high-tax-by-almost-half-supported">5.3
+H3: a thousand merges cut the high tax by almost half (supported)</h2>
 <figure>
 <img src="figures/fig2_reduction.png"
 alt="Held-out token savings vs the number of added merges. Bands are interquartile ranges." />
@@ -233,7 +253,12 @@ added merges. Bands are interquartile ranges.</figcaption>
 held-out test tokens by a median <strong>46.7%</strong> [41.0, 52.3].
 For English, the same budget saves <strong>3.5%</strong>. Savings grow
 with the tax: the Spearman correlation between a language’s premium and
-its saving at K = 1,000 is <strong>0.90</strong>.</p>
+its saving at K = 1,000 is <strong>0.90</strong> over all 102 languages
+(0.90 without English, 0.85 within the 30 high-tax languages). Part of
+the English contrast is built in, because <code>o200k_base</code> was
+trained on a lot of English and has less left to compress; the low-tax
+group (median 17%) shows that the saving is not specific to high-tax
+languages.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -263,7 +288,8 @@ its saving at K = 1,000 is <strong>0.90</strong>.</p>
 <td>55.0%</td>
 </tr>
 <tr class="even">
-<td>Premium &lt; 1.5 (51 languages), median saving</td>
+<td>Premium &lt; 1.5 (51 languages, excluding English; includes
+Gaelic-PART at 0%), median saving</td>
 <td>6.1%</td>
 <td>10.5%</td>
 <td>17.0%</td>
@@ -290,11 +316,14 @@ Parity merges.</figcaption>
 as reaching parity at premium ≤ 1.1 against <em>unextended</em> English.
 That happens with no merges for 10 languages, at K ≤ 300 for 8, at K =
 1,000 for 24, at K = 3,000 for 28 and at K = 10,000 for 10. 22 languages
-do not reach it within 10,000 merges. Several of these, Ojibwa and
-Chinantec among them, have long, morphologically rich words, and even
-after 10,000 merges they still pay 1.5–2×. The median premium across all
-102 languages falls from 1.50 to <strong>1.14</strong> at K = 1,000 and
-to <strong>0.94</strong> at K = 10,000.</p>
+do not reach it within 10,000 merges, Gaelic-PART among them only
+because it has no train text. Most of the rest ran out of merges first
+(for example Aukan at 1,902 and Chinantec at 8,701), so their train
+text, not K, is the limit. The remaining premiums range from 1.12× to
+1.72× (Chinantec); Ojibwa, the worst language at the start (9.8×), ends
+at 1.16×. The median premium across all 102 languages falls from 1.50 to
+<strong>1.14</strong> at K = 1,000 and to <strong>0.94</strong> at K =
+10,000.</p>
 <h2
 id="out-of-domain-the-universal-declaration-of-human-rights-exploratory">5.4
 Out of domain: the Universal Declaration of Human Rights
@@ -317,8 +346,46 @@ save exactly <strong>0%</strong> on the UDHR.</li>
 languages (Cakchiquel, Mam, Q’eqchi’, K’iche’) keep only 4–15%. A likely
 cause is that their Bible and UDHR translations use different spelling
 conventions.</li>
-<li><strong>The tax itself is consistent across domains.</strong>
-Premiums rank similarly on the two corpora (Spearman 0.80).</li>
+<li><strong>The tax ranks consistently across domains, but its level
+shifts.</strong> Premiums rank similarly on the two corpora (Spearman
+0.80). But the UDHR premium is a median 1.27× the Bible premium
+(10th–90th percentile 1.03–1.44), and only 31% of languages are within
+20% of their Bible value.</li>
+</ul>
+<h2 id="robustness-checks-exploratory">5.5 Robustness checks
+(exploratory)</h2>
+<p>These were added in a validation pass after peer review
+(<code>scripts/exploratory_validation.py</code>,
+<code>results/exploratory_validation.json</code>). All use K = 1,000 and
+the 30 high-tax languages.</p>
+<ul>
+<li><strong>No leakage from the other gospels.</strong> Mark’s text
+overlaps heavily with Matthew and Luke. Learning the merges without
+those two books changes the median saving from 46.7% to 46.2%, and no
+language moves by more than 0.8 points.</li>
+<li><strong>Little train text is needed.</strong> With merges learned
+from only 500, 1,000 or 3,000 random train verses, the median saving is
+45.7%, 46.3% and 46.6%, against 46.7% with all of them. So the New
+Testament–only languages are not held back by their smaller train sets.
+For English the picture differs (1.1% at 500 verses against 3.5% with
+all): its few useful merges are rarer domain words. This agrees with
+Yamaguchi et al. [8].</li>
+<li><strong>A dedicated tokenizer is not much better.</strong> A
+byte-level BPE trained only on the language’s train text needs a median
+0.92× the tokens of <code>o200k_base</code> + 1,000 merges at an 8k
+vocabulary, and 0.89× at 32k (or fewer entries when the text runs out).
+It helps most for scripts the base handles worst (Amharic 0.67×, Coptic
+0.68×, Syriac 0.69× at 8k), and is worse for some languages (Burmese
+2.2×, where the space-based pre-tokenizer finds few word boundaries). A
+thousand merges on a frozen base gets most of the way to a tokenizer
+built for the language.</li>
+<li><strong>A shared budget does about as well.</strong> Learning 30,000
+merges jointly on the pooled train text of all 30 languages, as a single
+shared extension would, gives a median saving of 46.1%, against 46.7%
+for 1,000 merges per language. Per-language merges are better for 20 of
+the 30 languages, but the difference is small. Frequency-based joint
+learning favours languages with more text, so the losers are mostly New
+Testament–only languages (Uma falls to 23%).</li>
 </ul>
 <h1 id="discussion">6. Discussion</h1>
 <p><strong>The tax is narrowing, but not for those who pay
@@ -326,22 +393,29 @@ most.</strong> The 200k vocabulary pulled the median from 1.9× to 1.5×.
 But it did nothing for syllabaries such as Cherokee and Ojibwa, which
 got slightly worse, and 29% of languages still pay double.</p>
 <p><strong>Vocabulary is cheap where it matters.</strong> A thousand
-merges is 0.5% of <code>o200k_base</code>’s vocabulary, yet it halves
-the tokens for high-tax languages and does almost nothing for English. A
-vocabulary budget spent per language, in proportion to its tax, buys far
-more than a global increase. This is the quantitative case for
-vocabulary extension such as [4], and Parity can size it per language
-before any training is spent.</p>
+merges is 0.5% of <code>o200k_base</code>’s vocabulary, yet it cuts the
+tokens for high-tax languages by a median 47% and does almost nothing
+for English. It gets most of the way to a tokenizer trained for the
+language alone (§5.5). How the budget is split matters less than we
+expected: the same total budget learned jointly over the 30 languages
+does nearly as well (§5.5), although per-language merges protect
+languages with little text. This is the quantitative case for vocabulary
+extension such as [4]. Parity estimates, before any training, how much
+the token count could fall; whether a model can use the new tokens is a
+separate question.</p>
 <p><strong>What this does not show.</strong> New tokens need embeddings
 and output weights, so a model must be trained (or adapted) to use them,
 as in [4]. Parity measures what that training could recover on the token
 side. It says nothing about model quality. Merges should also be learned
 from text in the target domain: the out-of-domain check shows that part
 of the gain is domain vocabulary.</p>
-<p><strong>A pricing remedy needs no training.</strong> Providers could
-bill per character-equivalent (tokens ÷ the language’s premium) using a
-table like ours. The premiums are stable across domains (Spearman 0.80),
-which makes such a table workable.</p>
+<p><strong>A pricing remedy needs no training, but needs domain-specific
+tables.</strong> Providers could bill per character-equivalent (tokens ÷
+the language’s premium). Our UDHR check shows that premiums rank
+consistently across domains (Spearman 0.80) but their levels shift by a
+median 27%, so a single Bible-based table would undercharge the
+correction. Such a table would have to be estimated on text like the
+traffic it prices.</p>
 <h1 id="limitations">7. Limitations</h1>
 <ul>
 <li><strong>One parallel corpus.</strong> Religious translations differ
@@ -356,18 +430,21 @@ tokenizers offline (Llama 3, Gemma, Qwen).</li>
 <li><strong>No model in the loop.</strong> We count tokens only; model
 quality is not measured.</li>
 <li><strong>Train size varies.</strong> New Testament–only languages
-have about 6,800 train verses against about 30,000 for full Bibles. This
-may understate Parity for low-resource languages.</li>
+have about 6,800 train verses against about 30,000 for full Bibles. The
+train-size ablation (§5.5) suggests this matters little at K = 1,000,
+but it limits how many merges these languages can learn at all (merge
+exhaustion, §4.3).</li>
 </ul>
 <h1 id="conclusion">8. Conclusion</h1>
 <p>The tokenizer language tax is smaller in GPT-4o’s tokenizer than in
 GPT-4’s (median 1.50× vs 1.91×), but it stays heavy-tailed: 29% of 102
 languages pay at least double, and the worst pay nearly 10×. Adding just
 1,000 merges learned for one language, on top of a frozen tokenizer,
-halves the held-out tokens for high-tax languages (−47%) and barely
-moves English (−3.5%). Vocabulary is worth most where the tax is
-highest. Code, per-language tables, tests and a Colab notebook are
-released.</p>
+cuts held-out tokens for high-tax languages by a median 47% and barely
+moves English (−3.5%). That is most of what a dedicated tokenizer
+achieves, and a shared extension of the same total size does about as
+well. Vocabulary is worth most where the tax is highest. Code,
+per-language tables, tests and a Colab notebook are released.</p>
 <h1 id="references">References</h1>
 <ol type="1">
 <li>A. Petrov, E. La Malfa, P. H. S. Torr, A. Bibi. <em>Language Model
@@ -387,6 +464,12 @@ Multilingual Language Modeling.</em> ACL 2024.</li>
 <li>C. Christodoulopoulos, M. Steedman. <em>A Massively Parallel Corpus:
 the Bible in 100 Languages.</em> Language Resources and Evaluation
 49(2), 2015.</li>
+<li>N. Foroutan et al. <em>Parity-Aware Byte-Pair Encoding: Improving
+Cross-lingual Fairness in Tokenization.</em> ACL 2026.
+arXiv:2508.04796.</li>
+<li>A. Yamaguchi, A. Villavicencio, N. Aletras. <em>How Can We
+Effectively Expand the Vocabulary of LLMs with 0.01GB of Target Language
+Text?</em> Computational Linguistics. arXiv:2406.11477.</li>
 </ol>
 </body>
 </html>
