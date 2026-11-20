@@ -23,7 +23,7 @@ Introduces *fertility* (subwords per word) as a tokenizer-quality measure. Repla
 ## 4. Efficient and Effective Text Encoding for Chinese LLaMA and Alpaca
 Cui, Yang, Yao. 2023. arXiv:2304.08177.
 
-LLaMA's vocabulary covered fewer than a thousand Chinese characters, so each character took 3–4 byte tokens. The authors train a 20,000-token Chinese SentencePiece vocabulary, merge it into LLaMA's (giving 49,953 tokens), resize the embeddings and continue pre-training.
+LLaMA's vocabulary covered fewer than a thousand Chinese characters, so each character took 3–4 byte tokens. The authors train a 20,000-token Chinese SentencePiece vocabulary and merge it into LLaMA's 32,000 (about 18,000 new entries, giving 49,953 tokens), resize the embeddings and continue pre-training.
 **Relevance:** the standard practical fix is per-language vocabulary extension followed by continued training. Parity measures the token side of that fix systematically, across ~100 languages and with held-out text, before any training is spent.
 
 ## 5. MYTE: Morphology-Driven Byte Encoding for Better and Fairer Multilingual Language Modeling
@@ -36,6 +36,11 @@ Replaces character-based byte codes with morpheme-based ones. The encodings are 
 Christodoulopoulos and Steedman. *Language Resources and Evaluation* 49(2), 2015. Released as `christos-c/bible-corpus` (CC0).
 
 Verse-aligned translations in about 100 languages. We use its alignment for parallel token counts and its book structure for a clean train/test split.
+
+## Further related work
+- **Parity-aware BPE** (Foroutan et al., ACL 2026, arXiv:2508.04796). Modifies BPE training so that each merge helps the currently worst-compressed language, giving one shared vocabulary with more equal token counts. Same goal as ours; we instead add merges per language on top of a frozen production tokenizer, and compare a shared budget in `scripts/exploratory_validation.py`.
+- **Yamaguchi, Villavicencio, Aletras** (arXiv:2406.11477; Computational Linguistics). Vocabulary expansion for low-resource languages with about 30K target sentences; a small number of new tokens is often enough.
+- Byte-premium measurements across languages and embedding-initialisation methods for new tokens (e.g. WECHSEL, FOCUS) are relevant to using Parity merges in a model; we do not evaluate a model.
 
 ## What is missing, and what we test
 Prior work measures the tax, or fixes it with heavy redesign or retraining. We pre-register and measure two things: how much a **cheap, frozen-base extension** of a modern tokenizer (`o200k_base`) recovers on held-out text, and whether those extra vocabulary entries are worth more for high-tax languages than for English.
