@@ -1,0 +1,1025 @@
+{
+ "source": "verse-aligned Bible translations, held-out books (results/results.json)",
+ "languages": {
+  "Achuar-NT": {
+   "iso": "acu",
+   "premium": {
+    "cl100k_base": 2.572,
+    "o200k_base": 2.281,
+    "deepseek-v3": 2.46,
+    "claude-legacy": 2.648
+   },
+   "o200k_plus_1000_merges": 1.408
+  },
+  "Afrikaans": {
+   "iso": "afr",
+   "premium": {
+    "cl100k_base": 1.406,
+    "o200k_base": 1.198,
+    "deepseek-v3": 1.382,
+    "claude-legacy": 1.49
+   },
+   "o200k_plus_1000_merges": 1.079
+  },
+  "Aguaruna-NT": {
+   "iso": "agr",
+   "premium": {
+    "cl100k_base": 2.351,
+    "o200k_base": 2.091,
+    "deepseek-v3": 2.315,
+    "claude-legacy": 2.419
+   },
+   "o200k_plus_1000_merges": 1.352
+  },
+  "Akawaio-NT": {
+   "iso": "ake",
+   "premium": {
+    "cl100k_base": 3.234,
+    "o200k_base": 3.022,
+    "deepseek-v3": 3.277,
+    "claude-legacy": 3.272
+   },
+   "o200k_plus_1000_merges": 1.524
+  },
+  "Albanian": {
+   "iso": "alb",
+   "premium": {
+    "cl100k_base": 1.807,
+    "o200k_base": 1.499,
+    "deepseek-v3": 1.868,
+    "claude-legacy": 2.003
+   },
+   "o200k_plus_1000_merges": 1.192
+  },
+  "Amharic": {
+   "iso": "amh",
+   "premium": {
+    "cl100k_base": 5.481,
+    "o200k_base": 4.106,
+    "deepseek-v3": 4.313,
+    "claude-legacy": 5.796
+   },
+   "o200k_plus_1000_merges": 1.183
+  },
+  "Amuzgo-NT": {
+   "iso": "amu",
+   "premium": {
+    "cl100k_base": 4.438,
+    "o200k_base": 4.2,
+    "deepseek-v3": 3.664,
+    "claude-legacy": 3.952
+   },
+   "o200k_plus_1000_merges": 1.508
+  },
+  "Arabic": {
+   "iso": "ara",
+   "premium": {
+    "cl100k_base": 1.814,
+    "o200k_base": 0.909,
+    "deepseek-v3": 1.036,
+    "claude-legacy": 2.236
+   },
+   "o200k_plus_1000_merges": 0.792
+  },
+  "Armenian-PART": {
+   "iso": "arm",
+   "premium": {
+    "cl100k_base": 6.692,
+    "o200k_base": 1.494,
+    "deepseek-v3": 2.383,
+    "claude-legacy": 6.605
+   },
+   "o200k_plus_1000_merges": 1.112
+  },
+  "Ashaninka-NT": {
+   "iso": "cni",
+   "premium": {
+    "cl100k_base": 2.344,
+    "o200k_base": 2.156,
+    "deepseek-v3": 2.345,
+    "claude-legacy": 2.358
+   },
+   "o200k_plus_1000_merges": 1.314
+  },
+  "Aukan-NT": {
+   "iso": "djk",
+   "premium": {
+    "cl100k_base": 2.342,
+    "o200k_base": 2.106,
+    "deepseek-v3": 2.346,
+    "claude-legacy": 2.423
+   },
+   "o200k_plus_1000_merges": 1.618
+  },
+  "Barasana-NT": {
+   "iso": "bsn",
+   "premium": {
+    "cl100k_base": 4.63,
+    "o200k_base": 4.052,
+    "deepseek-v3": 4.214,
+    "claude-legacy": 4.558
+   },
+   "o200k_plus_1000_merges": 1.912
+  },
+  "Basque-NT": {
+   "iso": "baq",
+   "premium": {
+    "cl100k_base": 1.636,
+    "o200k_base": 1.486,
+    "deepseek-v3": 1.608,
+    "claude-legacy": 1.668
+   },
+   "o200k_plus_1000_merges": 1.039
+  },
+  "Bulgarian": {
+   "iso": "bul",
+   "premium": {
+    "cl100k_base": 2.038,
+    "o200k_base": 1.36,
+    "deepseek-v3": 1.57,
+    "claude-legacy": 2.143
+   },
+   "o200k_plus_1000_merges": 1.117
+  },
+  "Burmese": {
+   "iso": "mya",
+   "premium": {
+    "cl100k_base": 9.128,
+    "o200k_base": 2.623,
+    "deepseek-v3": 4.209,
+    "claude-legacy": 4.358
+   },
+   "o200k_plus_1000_merges": 1.301
+  },
+  "Cabecar-NT": {
+   "iso": "cjp",
+   "premium": {
+    "cl100k_base": 2.535,
+    "o200k_base": 2.282,
+    "deepseek-v3": 2.525,
+    "claude-legacy": 2.601
+   },
+   "o200k_plus_1000_merges": 1.206
+  },
+  "Cakchiquel-NT": {
+   "iso": "cak",
+   "premium": {
+    "cl100k_base": 3.624,
+    "o200k_base": 3.448,
+    "deepseek-v3": 3.217,
+    "claude-legacy": 3.695
+   },
+   "o200k_plus_1000_merges": 1.84
+  },
+  "Camsa-NT": {
+   "iso": "kbh",
+   "premium": {
+    "cl100k_base": 4.941,
+    "o200k_base": 4.264,
+    "deepseek-v3": 4.719,
+    "claude-legacy": 5.047
+   },
+   "o200k_plus_1000_merges": 2.293
+  },
+  "Cebuano": {
+   "iso": "ceb",
+   "premium": {
+    "cl100k_base": 1.894,
+    "o200k_base": 1.583,
+    "deepseek-v3": 1.802,
+    "claude-legacy": 2.018
+   },
+   "o200k_plus_1000_merges": 1.284
+  },
+  "Chamorro-PART": {
+   "iso": "cha",
+   "premium": {
+    "cl100k_base": 1.537,
+    "o200k_base": 1.42,
+    "deepseek-v3": 1.591,
+    "claude-legacy": 1.578
+   },
+   "o200k_plus_1000_merges": 1.036
+  },
+  "Cherokee-NT": {
+   "iso": "chr",
+   "premium": {
+    "cl100k_base": 6.679,
+    "o200k_base": 7.194,
+    "deepseek-v3": 6.747,
+    "claude-legacy": 7.055
+   },
+   "o200k_plus_1000_merges": 1.226
+  },
+  "Chinantec-NT": {
+   "iso": "chq",
+   "premium": {
+    "cl100k_base": 7.253,
+    "o200k_base": 6.79,
+    "deepseek-v3": 6.536,
+    "claude-legacy": 7.233
+   },
+   "o200k_plus_1000_merges": 2.052
+  },
+  "Chinese": {
+   "iso": "cmn",
+   "premium": {
+    "cl100k_base": 2.449,
+    "o200k_base": 1.657,
+    "deepseek-v3": 2.073,
+    "claude-legacy": 2.394
+   },
+   "o200k_plus_1000_merges": 1.123
+  },
+  "Coptic-NT": {
+   "iso": "cop",
+   "premium": {
+    "cl100k_base": 8.316,
+    "o200k_base": 8.422,
+    "deepseek-v3": 8.394,
+    "claude-legacy": 8.188
+   },
+   "o200k_plus_1000_merges": 1.067
+  },
+  "Creole": {
+   "iso": "hat",
+   "premium": {
+    "cl100k_base": 1.827,
+    "o200k_base": 1.468,
+    "deepseek-v3": 1.786,
+    "claude-legacy": 1.821
+   },
+   "o200k_plus_1000_merges": 1.238
+  },
+  "Croatian": {
+   "iso": "hrv",
+   "premium": {
+    "cl100k_base": 1.329,
+    "o200k_base": 1.119,
+    "deepseek-v3": 1.312,
+    "claude-legacy": 1.427
+   },
+   "o200k_plus_1000_merges": 0.977
+  },
+  "Czech": {
+   "iso": "cze",
+   "premium": {
+    "cl100k_base": 1.681,
+    "o200k_base": 1.332,
+    "deepseek-v3": 1.423,
+    "claude-legacy": 1.786
+   },
+   "o200k_plus_1000_merges": 1.092
+  },
+  "Danish": {
+   "iso": "dan",
+   "premium": {
+    "cl100k_base": 1.356,
+    "o200k_base": 1.196,
+    "deepseek-v3": 1.35,
+    "claude-legacy": 1.418
+   },
+   "o200k_plus_1000_merges": 1.053
+  },
+  "Dinka-NT": {
+   "iso": "dik",
+   "premium": {
+    "cl100k_base": 2.058,
+    "o200k_base": 1.711,
+    "deepseek-v3": 1.835,
+    "claude-legacy": 2.022
+   },
+   "o200k_plus_1000_merges": 1.115
+  },
+  "Dutch": {
+   "iso": "nld",
+   "premium": {
+    "cl100k_base": 1.495,
+    "o200k_base": 1.211,
+    "deepseek-v3": 1.424,
+    "claude-legacy": 1.726
+   },
+   "o200k_plus_1000_merges": 1.124
+  },
+  "English": {
+   "iso": "eng",
+   "premium": {
+    "cl100k_base": 1.0,
+    "o200k_base": 1.0,
+    "deepseek-v3": 1.0,
+    "claude-legacy": 1.0
+   },
+   "o200k_plus_1000_merges": 0.965
+  },
+  "English-WEB": {
+   "iso": "eng",
+   "premium": {
+    "cl100k_base": 0.971,
+    "o200k_base": 0.967,
+    "deepseek-v3": 0.974,
+    "claude-legacy": 0.968
+   },
+   "o200k_plus_1000_merges": 0.947
+  },
+  "Esperanto": {
+   "iso": "epo",
+   "premium": {
+    "cl100k_base": 1.42,
+    "o200k_base": 1.246,
+    "deepseek-v3": 1.368,
+    "claude-legacy": 1.458
+   },
+   "o200k_plus_1000_merges": 1.028
+  },
+  "Estonian-PART": {
+   "iso": "est",
+   "premium": {
+    "cl100k_base": 1.225,
+    "o200k_base": 0.984,
+    "deepseek-v3": 1.219,
+    "claude-legacy": 1.268
+   },
+   "o200k_plus_1000_merges": 0.802
+  },
+  "Ewe-NT": {
+   "iso": "ewe",
+   "premium": {
+    "cl100k_base": 2.793,
+    "o200k_base": 2.323,
+    "deepseek-v3": 2.512,
+    "claude-legacy": 2.753
+   },
+   "o200k_plus_1000_merges": 1.371
+  },
+  "Farsi": {
+   "iso": "pes",
+   "premium": {
+    "cl100k_base": 2.457,
+    "o200k_base": 1.242,
+    "deepseek-v3": 1.417,
+    "claude-legacy": 3.212
+   },
+   "o200k_plus_1000_merges": 1.03
+  },
+  "Finnish": {
+   "iso": "fin",
+   "premium": {
+    "cl100k_base": 1.687,
+    "o200k_base": 1.322,
+    "deepseek-v3": 1.592,
+    "claude-legacy": 1.773
+   },
+   "o200k_plus_1000_merges": 1.096
+  },
+  "French": {
+   "iso": "fra",
+   "premium": {
+    "cl100k_base": 1.325,
+    "o200k_base": 1.18,
+    "deepseek-v3": 1.281,
+    "claude-legacy": 1.387
+   },
+   "o200k_plus_1000_merges": 1.079
+  },
+  "Gaelic-PART": {
+   "iso": "gla",
+   "premium": {
+    "cl100k_base": 1.723,
+    "o200k_base": 1.462,
+    "deepseek-v3": 1.745,
+    "claude-legacy": 1.762
+   },
+   "o200k_plus_1000_merges": 1.462
+  },
+  "Galela-NT": {
+   "iso": "gbi",
+   "premium": {
+    "cl100k_base": 2.712,
+    "o200k_base": 2.439,
+    "deepseek-v3": 2.69,
+    "claude-legacy": 2.795
+   },
+   "o200k_plus_1000_merges": 1.669
+  },
+  "German": {
+   "iso": "deu",
+   "premium": {
+    "cl100k_base": 1.269,
+    "o200k_base": 1.12,
+    "deepseek-v3": 1.248,
+    "claude-legacy": 1.373
+   },
+   "o200k_plus_1000_merges": 1.026
+  },
+  "Greek": {
+   "iso": "gre",
+   "premium": {
+    "cl100k_base": 3.46,
+    "o200k_base": 1.729,
+    "deepseek-v3": 1.968,
+    "claude-legacy": 4.24
+   },
+   "o200k_plus_1000_merges": 1.242
+  },
+  "Gujarati-NT": {
+   "iso": "guj",
+   "premium": {
+    "cl100k_base": 8.312,
+    "o200k_base": 1.957,
+    "deepseek-v3": 4.2,
+    "claude-legacy": 13.064
+   },
+   "o200k_plus_1000_merges": 1.471
+  },
+  "Hebrew": {
+   "iso": "heb",
+   "premium": {
+    "cl100k_base": 2.313,
+    "o200k_base": 0.984,
+    "deepseek-v3": 1.159,
+    "claude-legacy": 2.076
+   },
+   "o200k_plus_1000_merges": 0.777
+  },
+  "Hindi": {
+   "iso": "hin",
+   "premium": {
+    "cl100k_base": 3.728,
+    "o200k_base": 1.309,
+    "deepseek-v3": 2.255,
+    "claude-legacy": 3.981
+   },
+   "o200k_plus_1000_merges": 1.09
+  },
+  "Hungarian": {
+   "iso": "hun",
+   "premium": {
+    "cl100k_base": 1.727,
+    "o200k_base": 1.474,
+    "deepseek-v3": 1.656,
+    "claude-legacy": 1.896
+   },
+   "o200k_plus_1000_merges": 1.196
+  },
+  "Icelandic": {
+   "iso": "isl",
+   "premium": {
+    "cl100k_base": 1.749,
+    "o200k_base": 1.278,
+    "deepseek-v3": 1.74,
+    "claude-legacy": 1.779
+   },
+   "o200k_plus_1000_merges": 1.089
+  },
+  "Indonesian": {
+   "iso": "ind",
+   "premium": {
+    "cl100k_base": 1.67,
+    "o200k_base": 1.339,
+    "deepseek-v3": 1.462,
+    "claude-legacy": 2.087
+   },
+   "o200k_plus_1000_merges": 1.119
+  },
+  "Italian": {
+   "iso": "ita",
+   "premium": {
+    "cl100k_base": 1.215,
+    "o200k_base": 1.092,
+    "deepseek-v3": 1.157,
+    "claude-legacy": 1.365
+   },
+   "o200k_plus_1000_merges": 0.973
+  },
+  "Jakalteko-NT": {
+   "iso": "jac",
+   "premium": {
+    "cl100k_base": 2.913,
+    "o200k_base": 2.603,
+    "deepseek-v3": 2.63,
+    "claude-legacy": 2.986
+   },
+   "o200k_plus_1000_merges": 1.387
+  },
+  "Japanese": {
+   "iso": "jap",
+   "premium": {
+    "cl100k_base": 2.064,
+    "o200k_base": 1.608,
+    "deepseek-v3": 1.392,
+    "claude-legacy": 1.989
+   },
+   "o200k_plus_1000_merges": 1.086
+  },
+  "K'iche'-NT": {
+   "iso": "quc",
+   "premium": {
+    "cl100k_base": 2.762,
+    "o200k_base": 2.211,
+    "deepseek-v3": 2.364,
+    "claude-legacy": 2.77
+   },
+   "o200k_plus_1000_merges": 1.306
+  },
+  "K'iche'-NT-SIL": {
+   "iso": "quc",
+   "premium": {
+    "cl100k_base": 2.873,
+    "o200k_base": 2.722,
+    "deepseek-v3": 2.585,
+    "claude-legacy": 2.926
+   },
+   "o200k_plus_1000_merges": 1.573
+  },
+  "Kabyle-NT": {
+   "iso": "kab",
+   "premium": {
+    "cl100k_base": 2.369,
+    "o200k_base": 2.059,
+    "deepseek-v3": 2.116,
+    "claude-legacy": 2.261
+   },
+   "o200k_plus_1000_merges": 1.234
+  },
+  "Kannada": {
+   "iso": "kan",
+   "premium": {
+    "cl100k_base": 7.447,
+    "o200k_base": 1.718,
+    "deepseek-v3": 3.07,
+    "claude-legacy": 8.713
+   },
+   "o200k_plus_1000_merges": 1.216
+  },
+  "Korean": {
+   "iso": "kor",
+   "premium": {
+    "cl100k_base": 1.897,
+    "o200k_base": 1.233,
+    "deepseek-v3": 1.357,
+    "claude-legacy": 2.035
+   },
+   "o200k_plus_1000_merges": 0.888
+  },
+  "Latin": {
+   "iso": "lat",
+   "premium": {
+    "cl100k_base": 1.042,
+    "o200k_base": 0.929,
+    "deepseek-v3": 1.028,
+    "claude-legacy": 1.083
+   },
+   "o200k_plus_1000_merges": 0.779
+  },
+  "Latvian-NT": {
+   "iso": "lav",
+   "premium": {
+    "cl100k_base": 1.789,
+    "o200k_base": 1.386,
+    "deepseek-v3": 1.703,
+    "claude-legacy": 1.873
+   },
+   "o200k_plus_1000_merges": 1.054
+  },
+  "Lithuanian": {
+   "iso": "lit",
+   "premium": {
+    "cl100k_base": 1.707,
+    "o200k_base": 1.325,
+    "deepseek-v3": 1.536,
+    "claude-legacy": 1.743
+   },
+   "o200k_plus_1000_merges": 1.07
+  },
+  "Lukpa-NT": {
+   "iso": "dop",
+   "premium": {
+    "cl100k_base": 3.949,
+    "o200k_base": 3.334,
+    "deepseek-v3": 3.398,
+    "claude-legacy": 3.998
+   },
+   "o200k_plus_1000_merges": 1.282
+  },
+  "Malagasy": {
+   "iso": "plt",
+   "premium": {
+    "cl100k_base": 1.927,
+    "o200k_base": 1.527,
+    "deepseek-v3": 1.847,
+    "claude-legacy": 1.943
+   },
+   "o200k_plus_1000_merges": 1.216
+  },
+  "Malayalam": {
+   "iso": "mal",
+   "premium": {
+    "cl100k_base": 7.082,
+    "o200k_base": 1.68,
+    "deepseek-v3": 3.387,
+    "claude-legacy": 9.04
+   },
+   "o200k_plus_1000_merges": 1.177
+  },
+  "Mam-NT": {
+   "iso": "mam",
+   "premium": {
+    "cl100k_base": 3.274,
+    "o200k_base": 3.099,
+    "deepseek-v3": 2.855,
+    "claude-legacy": 3.287
+   },
+   "o200k_plus_1000_merges": 1.43
+  },
+  "Manx-PART": {
+   "iso": "glv",
+   "premium": {
+    "cl100k_base": 1.763,
+    "o200k_base": 1.655,
+    "deepseek-v3": 1.78,
+    "claude-legacy": 1.778
+   },
+   "o200k_plus_1000_merges": 1.151
+  },
+  "Maori": {
+   "iso": "mao",
+   "premium": {
+    "cl100k_base": 1.785,
+    "o200k_base": 1.402,
+    "deepseek-v3": 1.779,
+    "claude-legacy": 1.831
+   },
+   "o200k_plus_1000_merges": 1.201
+  },
+  "Marathi": {
+   "iso": "mar",
+   "premium": {
+    "cl100k_base": 4.364,
+    "o200k_base": 1.608,
+    "deepseek-v3": 2.574,
+    "claude-legacy": 4.849
+   },
+   "o200k_plus_1000_merges": 1.193
+  },
+  "Nahuatl-NT": {
+   "iso": "nhg",
+   "premium": {
+    "cl100k_base": 2.463,
+    "o200k_base": 2.323,
+    "deepseek-v3": 2.441,
+    "claude-legacy": 2.523
+   },
+   "o200k_plus_1000_merges": 1.339
+  },
+  "Nepali": {
+   "iso": "nep",
+   "premium": {
+    "cl100k_base": 5.399,
+    "o200k_base": 1.882,
+    "deepseek-v3": 3.363,
+    "claude-legacy": 5.905
+   },
+   "o200k_plus_1000_merges": 1.367
+  },
+  "Norwegian": {
+   "iso": "nor",
+   "premium": {
+    "cl100k_base": 1.258,
+    "o200k_base": 1.113,
+    "deepseek-v3": 1.259,
+    "claude-legacy": 1.338
+   },
+   "o200k_plus_1000_merges": 0.99
+  },
+  "Ojibwa-NT": {
+   "iso": "oji",
+   "premium": {
+    "cl100k_base": 9.193,
+    "o200k_base": 9.786,
+    "deepseek-v3": 9.278,
+    "claude-legacy": 9.68
+   },
+   "o200k_plus_1000_merges": 1.688
+  },
+  "Paite": {
+   "iso": "pck",
+   "premium": {
+    "cl100k_base": 1.701,
+    "o200k_base": 1.529,
+    "deepseek-v3": 1.702,
+    "claude-legacy": 1.753
+   },
+   "o200k_plus_1000_merges": 1.172
+  },
+  "Polish": {
+   "iso": "pol",
+   "premium": {
+    "cl100k_base": 1.525,
+    "o200k_base": 1.345,
+    "deepseek-v3": 1.394,
+    "claude-legacy": 1.822
+   },
+   "o200k_plus_1000_merges": 1.109
+  },
+  "Portuguese": {
+   "iso": "por",
+   "premium": {
+    "cl100k_base": 1.225,
+    "o200k_base": 1.034,
+    "deepseek-v3": 1.196,
+    "claude-legacy": 1.278
+   },
+   "o200k_plus_1000_merges": 0.972
+  },
+  "Q'eqchi'": {
+   "iso": "kek",
+   "premium": {
+    "cl100k_base": 2.705,
+    "o200k_base": 2.484,
+    "deepseek-v3": 2.696,
+    "claude-legacy": 2.873
+   },
+   "o200k_plus_1000_merges": 1.813
+  },
+  "Quichua-NT": {
+   "iso": "que",
+   "premium": {
+    "cl100k_base": 1.64,
+    "o200k_base": 1.485,
+    "deepseek-v3": 1.615,
+    "claude-legacy": 1.697
+   },
+   "o200k_plus_1000_merges": 0.935
+  },
+  "Romani-NT": {
+   "iso": "rom",
+   "premium": {
+    "cl100k_base": 1.592,
+    "o200k_base": 1.463,
+    "deepseek-v3": 1.596,
+    "claude-legacy": 1.612
+   },
+   "o200k_plus_1000_merges": 1.064
+  },
+  "Romanian": {
+   "iso": "rum",
+   "premium": {
+    "cl100k_base": 1.761,
+    "o200k_base": 1.541,
+    "deepseek-v3": 1.807,
+    "claude-legacy": 1.906
+   },
+   "o200k_plus_1000_merges": 1.228
+  },
+  "Russian": {
+   "iso": "rus",
+   "premium": {
+    "cl100k_base": 1.678,
+    "o200k_base": 1.088,
+    "deepseek-v3": 1.219,
+    "claude-legacy": 1.799
+   },
+   "o200k_plus_1000_merges": 0.968
+  },
+  "Serbian": {
+   "iso": "srp",
+   "premium": {
+    "cl100k_base": 1.297,
+    "o200k_base": 1.101,
+    "deepseek-v3": 1.28,
+    "claude-legacy": 1.412
+   },
+   "o200k_plus_1000_merges": 0.93
+  },
+  "Shona": {
+   "iso": "sna",
+   "premium": {
+    "cl100k_base": 1.598,
+    "o200k_base": 1.322,
+    "deepseek-v3": 1.586,
+    "claude-legacy": 1.654
+   },
+   "o200k_plus_1000_merges": 1.061
+  },
+  "Shuar-NT": {
+   "iso": "jiv",
+   "premium": {
+    "cl100k_base": 2.019,
+    "o200k_base": 1.79,
+    "deepseek-v3": 1.954,
+    "claude-legacy": 2.049
+   },
+   "o200k_plus_1000_merges": 1.142
+  },
+  "Slovak": {
+   "iso": "slk",
+   "premium": {
+    "cl100k_base": 1.631,
+    "o200k_base": 1.316,
+    "deepseek-v3": 1.491,
+    "claude-legacy": 1.713
+   },
+   "o200k_plus_1000_merges": 1.086
+  },
+  "Slovene": {
+   "iso": "slv",
+   "premium": {
+    "cl100k_base": 1.449,
+    "o200k_base": 1.214,
+    "deepseek-v3": 1.409,
+    "claude-legacy": 1.514
+   },
+   "o200k_plus_1000_merges": 1.049
+  },
+  "Somali": {
+   "iso": "som",
+   "premium": {
+    "cl100k_base": 1.842,
+    "o200k_base": 1.444,
+    "deepseek-v3": 1.877,
+    "claude-legacy": 1.869
+   },
+   "o200k_plus_1000_merges": 1.163
+  },
+  "Spanish": {
+   "iso": "spa",
+   "premium": {
+    "cl100k_base": 1.178,
+    "o200k_base": 1.008,
+    "deepseek-v3": 1.141,
+    "claude-legacy": 1.261
+   },
+   "o200k_plus_1000_merges": 0.95
+  },
+  "Swahili-NT": {
+   "iso": "ssw",
+   "premium": {
+    "cl100k_base": 1.68,
+    "o200k_base": 1.278,
+    "deepseek-v3": 1.685,
+    "claude-legacy": 1.741
+   },
+   "o200k_plus_1000_merges": 1.035
+  },
+  "Swedish": {
+   "iso": "swe",
+   "premium": {
+    "cl100k_base": 1.521,
+    "o200k_base": 1.283,
+    "deepseek-v3": 1.504,
+    "claude-legacy": 1.555
+   },
+   "o200k_plus_1000_merges": 1.119
+  },
+  "Syriac-NT": {
+   "iso": "syr",
+   "premium": {
+    "cl100k_base": 4.407,
+    "o200k_base": 4.424,
+    "deepseek-v3": 4.448,
+    "claude-legacy": 4.339
+   },
+   "o200k_plus_1000_merges": 0.834
+  },
+  "Tachelhit-NT": {
+   "iso": "shi",
+   "premium": {
+    "cl100k_base": 2.246,
+    "o200k_base": 2.009,
+    "deepseek-v3": 2.131,
+    "claude-legacy": 2.289
+   },
+   "o200k_plus_1000_merges": 1.194
+  },
+  "Tagalog": {
+   "iso": "tgl",
+   "premium": {
+    "cl100k_base": 1.822,
+    "o200k_base": 1.456,
+    "deepseek-v3": 1.792,
+    "claude-legacy": 1.939
+   },
+   "o200k_plus_1000_merges": 1.209
+  },
+  "Telugu": {
+   "iso": "tel",
+   "premium": {
+    "cl100k_base": 6.724,
+    "o200k_base": 1.783,
+    "deepseek-v3": 2.932,
+    "claude-legacy": 7.892
+   },
+   "o200k_plus_1000_merges": 1.233
+  },
+  "Thai": {
+   "iso": "tha",
+   "premium": {
+    "cl100k_base": 4.107,
+    "o200k_base": 1.885,
+    "deepseek-v3": 1.732,
+    "claude-legacy": 7.325
+   },
+   "o200k_plus_1000_merges": 1.27
+  },
+  "Turkish": {
+   "iso": "tur",
+   "premium": {
+    "cl100k_base": 1.722,
+    "o200k_base": 1.305,
+    "deepseek-v3": 1.806,
+    "claude-legacy": 1.963
+   },
+   "o200k_plus_1000_merges": 1.083
+  },
+  "Ukranian-NT": {
+   "iso": "ukr",
+   "premium": {
+    "cl100k_base": 2.0,
+    "o200k_base": 1.273,
+    "deepseek-v3": 1.503,
+    "claude-legacy": 2.028
+   },
+   "o200k_plus_1000_merges": 1.025
+  },
+  "Uma-NT": {
+   "iso": "ppk",
+   "premium": {
+    "cl100k_base": 2.514,
+    "o200k_base": 2.283,
+    "deepseek-v3": 2.481,
+    "claude-legacy": 2.667
+   },
+   "o200k_plus_1000_merges": 1.702
+  },
+  "Uspanteco-NT": {
+   "iso": "usp",
+   "premium": {
+    "cl100k_base": 3.042,
+    "o200k_base": 2.818,
+    "deepseek-v3": 2.65,
+    "claude-legacy": 3.172
+   },
+   "o200k_plus_1000_merges": 1.361
+  },
+  "Vietnamese": {
+   "iso": "vie",
+   "premium": {
+    "cl100k_base": 2.113,
+    "o200k_base": 1.372,
+    "deepseek-v3": 1.837,
+    "claude-legacy": 2.865
+   },
+   "o200k_plus_1000_merges": 1.085
+  },
+  "Wolaytta-NT": {
+   "iso": "wal",
+   "premium": {
+    "cl100k_base": 1.996,
+    "o200k_base": 1.815,
+    "deepseek-v3": 2.016,
+    "claude-legacy": 2.046
+   },
+   "o200k_plus_1000_merges": 1.163
+  },
+  "Wolof-NT": {
+   "iso": "wol",
+   "premium": {
+    "cl100k_base": 1.679,
+    "o200k_base": 1.502,
+    "deepseek-v3": 1.645,
+    "claude-legacy": 1.727
+   },
+   "o200k_plus_1000_merges": 1.057
+  },
+  "Xhosa": {
+   "iso": "xho",
+   "premium": {
+    "cl100k_base": 1.654,
+    "o200k_base": 1.347,
+    "deepseek-v3": 1.661,
+    "claude-legacy": 1.717
+   },
+   "o200k_plus_1000_merges": 1.153
+  },
+  "Zarma": {
+   "iso": "dje",
+   "premium": {
+    "cl100k_base": 1.774,
+    "o200k_base": 1.538,
+    "deepseek-v3": 1.687,
+    "claude-legacy": 1.802
+   },
+   "o200k_plus_1000_merges": 1.133
+  },
+  "Zulu-NT": {
+   "iso": "zul",
+   "premium": {
+    "cl100k_base": 1.524,
+    "o200k_base": 1.205,
+    "deepseek-v3": 1.526,
+    "claude-legacy": 1.585
+   },
+   "o200k_plus_1000_merges": 0.969
+  }
+ }
+}
