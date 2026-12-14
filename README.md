@@ -12,7 +12,7 @@
   <a href="paper/PREREGISTRATION.md"><img alt="Pre-registered" src="https://img.shields.io/badge/hypotheses-pre--registered-4CC9F0"></a>
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-10162F">
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-3D6FB6">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-5%20passing-2EA043">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-9%20passing-2EA043">
   <img alt="Languages" src="https://img.shields.io/badge/languages-102-FF5D8F">
 </p>
 
@@ -22,6 +22,19 @@
 </p>
 
 ---
+
+## Use it now: plan for the language tax in your app
+
+You can't change a hosted model's tokenizer. You can choose the model family, size your limits per language, and, if you self-host, extend the vocabulary. `parity-plan` covers the first two from the paper's measured premiums (102 languages × 4 tokenizers):
+
+```bash
+pip install "parity-tokenizer-language-tax @ git+https://github.com/TheVaibhavKapoor/parity-tokenizer-language-tax"
+parity-plan cost --mix en=0.5,hi=0.3,am=0.2 --tokens 800   # tokens per request on each tokenizer, for your language mix
+parity-plan budget Amharic 500                            # rescale an English-sized max_tokens / chunk size
+parity-plan measure pairs.jsonl -o mine.json              # premiums on your own parallel text, then --premiums mine.json
+```
+
+A `language-tax` skill (Claude Code) and [`AGENTS.md`](AGENTS.md) (Codex and others) tell coding agents to size limits per language when they build multilingual LLM features. The premiums are measured. The cost and budget arithmetic is plain multiplication, and domain shift is real: the UDHR levels were 27% higher. [`setup/README.md`](setup/README.md) has the measured vs not-measured split.
 
 ## The problem: the tokenizer language tax
 
@@ -68,7 +81,7 @@ Using new tokens in a model still requires training embeddings for them, as in v
 git clone https://github.com/TheVaibhavKapoor/parity-tokenizer-language-tax
 cd parity-tokenizer-language-tax
 pip install -r requirements.txt
-python -m pytest -q tests                  # 5 tests
+python -m pytest -q tests                  # 9 tests
 python scripts/run_experiments.py          # downloads the corpus (102 languages), writes results/results.json
 python scripts/exploratory_udhr.py         # out-of-domain check on the UDHR (exploratory)
 python scripts/exploratory_validation.py   # robustness checks: leakage, train size, dedicated BPE, shared budget (exploratory, slower)
